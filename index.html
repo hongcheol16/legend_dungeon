@@ -1,0 +1,784 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="전설의 던전">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="format-detection" content="telephone=no">
+<meta name="theme-color" content="#0b1220">
+<link rel="apple-touch-icon" href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAALQAAAC0CAYAAAA9zQYyAAAABHNCSVQICAgIfAhkiAAAAAFzUkdCAK7OHOkAAAkKSURBVHic7d1/bFVnHcfxzz3350rpT8rGWnEyOlYidFATRgyLThf/kcSMZcmSTWOmi3Hq/AHKiFuIbqKWsUzZ/EMDiTNqsqjEbf9syYyClk5SJjCwrh1lW2lLf0N7++P+Mqfk6oUNuOfc557zPN/zeSX9p+3pPX+8+/S555w+T6ipdXMOREJYfp8AkUoMmkRh0CQKgyZRGDSJwqBJFAZNojBoEoVBkygMmkRh0CQKgyZRGDSJwqBJFAZNojBoEoVBkygMmkRh0CQKgyZRGDSJwqBJFAZNojBoEoVBkygMmkRh0CQKgyZRGDSJwqBJFAZNojBoEoVBkygMmkRh0CQKgyZRGDSJwqBJlIjfJ0B6i0TCuLX5I1i3tgXr17QglqjAw1t3QlcMmi6xuLLiYrz2R+tqrG25BYlEbOFrJ3v6ceo/b0NnDDrgPnTj9Vi3djXWt16MuHnFcoRCofd9nx1zX/8wenpPQ2cMOkAsy8LqVSv+N31oa12NpQ111zwuH7Pt8JGj0BmDDoB4LIonv/8IPnXHBlyXiDs6tjDmWCSMU9290BmDFi4Wi2LvT3Zg08Y2x8cWxmybn5+F7njZTnjMzyqK2dZ/dhC6Y9BCxRTHbDt8pAu6Y9AChcOW8pgjYQsdnXq/IbQxaIEx7/nhNqUx23LZDLLZLHTHoAXG/Jk7P640ZtvIyChMwKCFKGfMtqP/Og4TMGgByh2z7bWDHTABgzacFzHHohaSSf2vQdsYtMG8iNk2OTEJUzBoQ3kVs033B5IKMWgDeRmzCQ8kFWLQhvE65pgBDyQVYtAG8TpmUx5IKsSgDeFHzMil8b3Hd8EkDNoAvsX82I+QSqVhEgatOcbsDIPWGGN2jkFrijG7w6A1xJjdY9CaYcylYdAaYcylY9CaYMxqMGgNMGZ1GLTPGLNaDNpHjFk9Bu0TxlweDNoHjLl8GLTHGHN5MWgPMebyY9AeYczeYNAeYMzeYdBlxpi9xaDLiDF7j0GXCWP2B4MuA8bsHwatGGP2F4NWiDH7j0Erwpj1wKAVYMz6ELlP4advi6O5MYLB8Sz+cmwWE1O5sr2WvY0wF4HRh6igl1RZ+OU3avCxW/6/W+rQeAZf2TuOI2+lyhLzEzu+xhWNNCJmynF9rYUDj9dfEvPFz4fx++31uP3WWFli3rL5LsfHBm15Li+JCLqxPowDj9Xjw0s/+A9OPBrCb7bVKYvaj5jDoRxjDkLQDdWhhZibllx99mRH/cKOemxsiRkZ86M7d3FkDkLQux+swQ114aK//9ffrnMdtZ8xm7Jpj9+MDjoeBe68LeHomEQ8hOe3Op9+MGYzGB30Mgcj8+XTj+e/U/xIzZjNYXTQfUMZJOfc7T9tj9TFTD8Ys1mMDtr2zIEp18dea/rBmM1jfNDPvTyNQ2/OuT7+StMPxmwm44O2feGpMXScmlM2UjNmc4WaWjeX70EHD8UiWLh5srHl0juFTsylcnhg9zg+e/dDvDRnKDFBq4o6k7Uwv/ybyFascnQcrzPrQcSUI28+DdzfXtr0I2xlkej/Gaxktycx7+BNE6VEBa0q6lAuXXTUpY7M07wDqJS4oL2MmtMM/YgM2ouoGbOexAZdzqgZs75EB12OqBmz3sQHrTLq+HvPYHr4DcfH8hFQ7wQiaFVRW8hgU91LaIj1O4p5+84f83lmjwQmaGXXqUPZoqPOj8wzyRnXr0fOBCpoL6PmNMMfgQs6H/VDT5/Doa6xskTNmP0TyKAXRdJ4pK0fwydO4tA/R5RGzZj9ZQUx5q0b+rG8eh6LYlmMdZ9SFjVj9p8V1JjzEpHcQtQHXx8qOeo//badVzN8ZgU55sKoz7/VXXLUv/p6pfIVmsgZK+gx50XDuBh1x1nXr6N6hSZyTnzQxcRcGPXU6R5GbTDRQTuJOS9sMWqTiQ3aTczvi/rwgOvX5/TDHyKDLiXmvHcvxPHVfemS7igyau+JC1pFzH2TcezpvBETs5GSb5Mzam+JCroqpi7m6XRE2bMfjNo7lqSYv3v7e0pjzmPU5rAkxbys0v0+KgNT0Q+MOY9Rm8H4oFXF3H648YoxF0Z9764xHDzhfvHx/E4Cbc1R1z+DhAatMubJ+eID++LT4/j7SfdzatsvHq5BgjcUlTM2aL9its2lgM/vLu2N4rK6CNbdzKJVMzJoP2MunH48sLu06UdtZcj1sSQkaB1iLhypS5l+nOhTvxlo0Gm/k+yqxjDuWBPHuhUxtK2MorYiiwtj12Fy9AJGh8ZxfszZCv7DyYiSmC+ffjhd9fTl12fwzrC77TTIwOV0aypD2LZlMe7/ZAUs68p/mgffOYd/d/VifjZVXMydTRidiZZlR67936rFpo9ee1euM+fSuPuJUZybYNDigw6FgPs+UYHt9yxG7eLiZkTpVBo9x/vwbs9Z5LLex+xkfWo75i1PjmJonDEHYg7dUG3h0XuLj9kWiUbQvPYmJCoSvsVczM2X3oE0PvcDxhyooJ/6cjVqFjk/rXAkgjUbVvkWc2HU9/10FPtemb7k8690zWLzzhGMnOfIHJgpR9OSMDr2LC3pZ3S+enThDaMfMV+uqiKEFTdEcHYsw/lyEEfoUjeWt9UsqdIiZtv5ZA5vvJ1izIENWsE/l9Y2VGNiNux7zOQPrYJev7L0oKvqq9De2ciYA0qroFVIpsMYSrrf1o3MplXQb54p/Vbwsb4Uctq8zSWviQv65Jm0knMhM2kV9B//MYPpWffXaefTOfzub0ml50Rm0SrowfEs2v/g7GGjQs++OIW+wYzScyKzaBW0bf+r0zh22vk/up4eSOPnf3b/y0AyaBd0Ngts3z+JTMbZO7tt+yaR4uAceNoFbTvel8bKLw1i74sXrhq2/bXnXprCygcH0NntfvkCkkOrZzmu9oD/+ptjCzde7HXnunrncbQ3hb+emONVDTIraCLjpxxEbjFoEoVBkygMmkRh0CQKgyZRGDSJwqBJFAZNojBoEoVBkygMmkRh0CQKgyZRGDSJwqBJFAZNojBoEoVBkygMmkRh0CQKgyZRGDSJwqBJFAZNojBoEoVBkygMmkRh0CQKgyZRGDSJwqBJFAZNojBogiT/BdgnBTQuNtimAAAAAElFTkSuQmCC">
+<title>전설의 던전</title>
+<style>
+:root{--gold:#ffd166;--panel:#17243a;--panel2:#22344f;--ink:#f4f7ff;--muted:#aab8cf;--green:#61d095;--red:#ff6b6b}
+*{box-sizing:border-box;touch-action:manipulation}html{background:#0b1220;-webkit-text-size-adjust:100%;text-size-adjust:100%}body{margin:0;background:radial-gradient(circle at top,#243b5b,#0b1220 70%);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans KR",sans-serif}
+.wrap{max-width:1100px;margin:auto;padding:18px}.top{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+h1{margin:0;color:var(--gold);font-size:clamp(25px,5vw,38px)}.sub{color:var(--muted);font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(7,1fr);gap:8px;margin:16px 0}.stat,.panel{background:#17243a;border:1px solid #344965;border-radius:14px;padding:12px;box-shadow:0 8px 24px #0003}.stat b{display:block;font-size:19px}.stat span{color:var(--muted);font-size:12px}
+.bar{height:9px;background:#0b1423;border-radius:20px;overflow:hidden;margin-top:7px}.bar i{display:block;height:100%;background:linear-gradient(90deg,#ff6868,#ffb36b);width:100%}.xp i{background:linear-gradient(90deg,#4aa3ff,#9c7bff)}
+main{display:grid;grid-template-columns:1.35fr 1fr;gap:14px}.scene{min-height:330px;position:relative;overflow:hidden;background:linear-gradient(#3d6b7b,#8eb58b);border-radius:16px;border:2px solid #57738a;display:flex;flex-direction:column;justify-content:space-between;padding:16px;transition:background .3s}
+.scene.forest{background:linear-gradient(#315b45,#8caa68)}.scene.volcano{background:linear-gradient(#401e28,#b65332)}.scene.ice{background:linear-gradient(#355c78,#a9d8e6)}.scene.dark{background:linear-gradient(#17162e,#59446e)}
+.scene:after{content:"";position:absolute;right:0;bottom:0;left:0;height:35%;background:linear-gradient(transparent,#1118);pointer-events:none}
+.scene>*{position:relative;z-index:1}.scenehead{display:flex;justify-content:space-between;gap:8px}.tag{background:#07132199;padding:6px 10px;border-radius:20px;font-size:12px}
+.battle{display:flex;align-items:center;justify-content:space-around;gap:10px;min-height:160px;text-align:center}.fighter{font-size:clamp(48px,9vw,78px);filter:drop-shadow(0 8px 5px #0005);transition:transform .15s}.fighter.hit{animation:hit .35s}.fighter.attack{animation:dash .3s}.fighter.dodge{animation:dodge .42s}
+@keyframes hit{25%{transform:translateX(-8px) rotate(-8deg);filter:brightness(2)}70%{transform:translateX(8px)}}@keyframes dash{50%{transform:translateX(55px) scale(1.15)}}@keyframes dodge{50%{transform:translate(0,-35px) scale(.85);opacity:.5}}
+.gauge{width:116px;margin:0 auto;font-size:11px;line-height:1.2;color:#fff2a8;text-shadow:0 1px 3px #000}.gauge .bar{height:6px;margin-top:2px}.gauge .bar i{width:0;background:linear-gradient(90deg,#ffd166,#fff2a8);transition:width .3s}.fighter svg{display:inline-block;height:1.2em;width:1.08em;vertical-align:bottom;overflow:visible}.fx{font-size:12px;font-weight:700}.fx span{display:inline-block;white-space:nowrap}.slot{max-width:46%}.mstats{font-size:11px;line-height:1.3;white-space:nowrap;color:#f4f7ff;text-shadow:0 1px 3px #000}
+.ico{flex:none;width:38px;height:38px;border-radius:8px;background:#0b1423;padding:4px}.ico svg{display:block;width:100%;height:100%}.grow{flex:1;min-width:0}.item .plus{color:#8be0b4}.item .minus{color:#ff9d9d}.item .cat{display:inline-block;padding:0 6px;border:1px solid #506784;border-radius:6px;font-size:11px;color:var(--muted)}.item .on{color:var(--gold);font-size:12px}
+.actionbar{position:relative}.sheet{position:absolute;z-index:3;left:0;right:0;bottom:100%;margin-bottom:8px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:10px;background:#17243a;border:1px solid #506784;border-radius:12px;box-shadow:0 -6px 24px #0008}.sheet[hidden]{display:none}.sheet small{display:block;font-weight:400;font-size:11px;color:var(--muted)}.sheet p{grid-column:1/-1;margin:4px;text-align:center;font-size:14px}
+.slot{position:relative}.float{position:absolute;z-index:2;left:50%;top:-6px;white-space:nowrap;font-size:26px;font-weight:900;color:#ffe066;text-shadow:0 0 3px #000,0 2px 4px #000,0 0 8px #000;pointer-events:none;transform:translate(-50%,0);animation:rise 1s ease-out forwards}.float.hurt{color:#ff8a8a}.float.poison{color:#c6ff7a;font-size:20px;animation-delay:.25s;opacity:0}.arrow{position:absolute;z-index:2;width:44px;height:13px;margin:-6px 0 0 -10px;pointer-events:none;animation:fly .26s linear forwards}.arrow svg{display:block;width:100%;height:100%;filter:drop-shadow(0 1px 1px #0008)}.fighter.shoot{animation:shoot .3s}
+@keyframes fly{to{transform:translateX(var(--dx))}}@keyframes shoot{40%{transform:translateX(-7px)}}
+.float.miss{color:#a8f0c6;font-size:20px}
+@keyframes rise{0%{transform:translate(-50%,10px) scale(.6);opacity:0}15%{transform:translate(-50%,0) scale(1.25);opacity:1}30%{transform:translate(-50%,-2px) scale(1)}75%{opacity:1}100%{transform:translate(-50%,-20px);opacity:0}}
+.float.best{color:#ffd84a;font-size:22px}.float.crit{color:#ff9d2e;font-size:34px}.float.crit::after{content:"치명타!";display:block;font-size:12px;text-align:center}
+/* 회피 막대: 가운데가 회피 영역이고 선택 막대가 좌우로 오간다 */
+.timing{position:relative;height:9px;max-width:320px;margin:0 auto 5px;border-radius:9px;background:#0b1423cc;overflow:hidden;visibility:hidden}.timing.on{visibility:visible}.timing i{position:absolute;top:0;bottom:0;background:#3fae78}.timing i.best{background:#ffd166}.timing b{position:absolute;top:0;bottom:0;left:0;width:100%;border-right:4px solid #fff;animation:needle 1s linear infinite alternate}
+@keyframes needle{from{transform:translateX(-100%)}to{transform:translateX(0)}}
+.fighter .mon{height:1.2em;width:1.2em;overflow:visible}.code{display:block;width:100%;height:74px;margin:8px 0;padding:8px;border:1px solid #506784;border-radius:10px;background:#0b1423;color:var(--ink);font:16px/1.3 monospace;word-break:break-all;resize:none}.code[hidden],.actions[hidden]{display:none!important}
+.fighter .boss{height:1.5em;width:1.5em;margin:-.32em -.2em 0;overflow:visible}
+.body .wall{position:absolute;z-index:1;left:-.55em;bottom:-.02em;width:.62em;height:1.15em;animation:wallup .35s ease-out}.fighter .wall svg{display:block;width:100%;height:100%}@keyframes wallup{from{transform:translateY(60%) scaleY(.2);opacity:0}to{transform:none}}
+/* 몬스터 몸과 손에 든 무기 */
+.body{display:inline-block;position:relative}.body .mw{position:absolute;left:-.34em;bottom:.05em;width:.44em;height:.95em;transform-origin:50% 88%;transform:rotate(-10deg)}.fighter .mw svg{display:block;width:100%;height:100%}.charge .body{animation:charge .18s ease-in-out infinite alternate}.rage{filter:drop-shadow(0 0 10px #ff3b3b) drop-shadow(0 0 4px #ff9d2e)}
+@keyframes charge{from{transform:translateX(-1.5px)}to{transform:translateX(2px) scale(1.05)}}
+/* 몬스터 공격 모션: 60% 지점이 용사에게 닿는 순간 */
+.fighter.m-lunge{animation:mlunge .5s linear}.fighter.m-swing{animation:mstep .7s linear}.m-swing .mw{animation:mswing .7s linear}.fighter.m-slam{animation:mslam .75s linear}.fighter.m-cast{animation:mcast .7s linear}
+@keyframes mlunge{20%{transform:translateX(14px)}60%{transform:translateX(var(--dx)) scale(1.12)}100%{transform:none}}
+@keyframes mstep{35%{transform:translateX(var(--dx))}65%{transform:translateX(var(--dx))}100%{transform:none}}
+@keyframes mswing{0%{transform:rotate(-10deg)}40%{transform:rotate(55deg)}60%{transform:rotate(-105deg)}75%{transform:rotate(-105deg)}100%{transform:rotate(-10deg)}}
+@keyframes mslam{35%{transform:translate(calc(var(--dx)*.6),-60px)}45%{transform:translate(var(--dx),-60px)}60%{transform:translate(var(--dx),0) scale(1.15,.9)}100%{transform:none}}
+@keyframes mcast{25%{transform:translateY(-8px) scale(1.12)}60%{transform:translateX(-10px) scale(1.12)}100%{transform:none}}
+.shake{animation:shake .3s linear}@keyframes shake{20%{transform:translateY(7px)}40%{transform:translateY(-5px)}60%{transform:translateY(4px)}80%{transform:translateY(-2px)}}
+.mfx{position:absolute;z-index:2;pointer-events:none}.mfx svg{display:block;width:100%;height:100%}.orb{width:36px;height:36px;margin:-18px 0 0 -18px;animation:fly .42s linear forwards}.breath{height:64px;margin-top:-32px;transform-origin:100% 50%;animation:breath .75s linear forwards}.burst{width:76px;height:76px;margin:-38px 0 0 -38px;animation:burst .32s ease-out forwards}
+@keyframes breath{0%{transform:scale(0,.3)}60%{transform:scale(1,1);opacity:1}100%{transform:scale(1,1.15);opacity:0}}@keyframes burst{0%{transform:scale(.3);opacity:1}60%{opacity:1}100%{transform:scale(1.25);opacity:0}}
+/* 특수 기술 동작 */
+.fighter.thrust{animation:thrust .2s linear}.fighter.dashslash{animation:dashslash .5s ease-in}.fighter.punch{animation:punch .17s linear}.fighter.smash{animation:smash .45s linear}.fighter.parry{animation:parry .4s ease-out}
+@keyframes thrust{50%{transform:translateX(70px)}}@keyframes dashslash{35%{transform:translateX(var(--dx)) scale(1.15)}70%{transform:translateX(var(--dx)) scale(1.15)}100%{transform:none}}@keyframes punch{50%{transform:translate(60px,-4px) rotate(8deg)}}@keyframes smash{30%{transform:translate(45px,-32px) rotate(-14deg)}50%{transform:translate(80px,4px) rotate(14deg) scale(1.15)}100%{transform:none}}@keyframes parry{25%{transform:translateX(16px) rotate(-16deg);filter:brightness(2.2)}60%{transform:translateX(50px) rotate(10deg)}100%{transform:none}}
+.vs{font-weight:900;color:#ffe8a3}.enemyname{font-weight:800}.warn{min-height:32px;text-align:center;color:#fff2a8;font-weight:800;text-shadow:0 2px 5px #000}.log{height:125px;overflow:auto;background:#081321bb;border-radius:10px;padding:9px;font-size:13px;line-height:1.65}
+.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}button,select{border:1px solid #506784;border-radius:10px;background:#2c4261;color:white;padding:10px 13px;font-weight:700;cursor:pointer}button{-webkit-tap-highlight-color:transparent;-webkit-user-select:none;user-select:none}@media(hover:hover){button:hover{filter:brightness(1.18)}}button:disabled{opacity:.4;cursor:not-allowed}.primary{background:#b97928;border-color:#f2bd65}.danger{background:#8d3540}.good{background:#24734f}
+.side{display:grid;gap:12px;align-content:start}.panel h2{font-size:17px;margin:0 0 10px;color:var(--gold)}.tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}.tabs button{padding:7px 10px;font-size:12px}.tabs button.active{background:#b97928}
+.item{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid #344965}.item:last-child{border:0}.item small{display:block;color:var(--muted)}.item button{padding:7px 9px;font-size:12px}
+.quest{padding:8px;background:#20324a;border-radius:9px;margin:7px 0;font-size:13px}.quest small{color:var(--muted)}
+footer{text-align:center;color:var(--muted);font-size:12px;margin:16px}
+.toast{display:none}
+/* 던전 안에서는 전투 화면만 남긴다 */
+.fight .side,.fight #zonePanel{display:none}.fight main{grid-template-columns:minmax(0,1fr);max-width:760px;margin:0 auto}body:not(.fight) #attackBtn,body:not(.fight) #skillBtn,body:not(.fight) #dodgeBtn,body:not(.fight) #townBtn,.fight .actionbar:not(.rest) #enterBtn,.actionbar.rest #attackBtn,.actionbar.rest #skillBtn,.actionbar.rest #dodgeBtn{display:none}
+.lock{overflow:hidden}
+/* 폰 공통: 버튼 묶음을 화면 아래에 고정 */
+@media(max-width:760px),(max-height:500px){
+ body::before{content:"";position:fixed;z-index:10;top:0;left:0;right:0;height:env(safe-area-inset-top);background:#0b1220}
+ .wrap{padding:calc(10px + env(safe-area-inset-top)) calc(12px + env(safe-area-inset-right)) calc(140px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left))}
+ button:disabled{pointer-events:none}button{min-height:44px;font-family:inherit}.item button{flex:none;margin-left:8px;min-width:60px}
+ .top{display:block;position:relative}h1{font-size:22px}.sub{font-size:12px}#location{position:absolute;top:0;right:0}
+ .stats{gap:6px;margin:8px 0}.stat{padding:7px 10px;border-radius:10px}.stat b{font-size:16px}.bar{height:6px;margin-top:4px}
+ .actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+ .actionbar{position:fixed;z-index:10;left:0;right:0;bottom:0;margin:0;grid-template-columns:repeat(6,minmax(0,1fr));padding:8px calc(12px + env(safe-area-inset-right)) calc(8px + env(safe-area-inset-bottom)) calc(12px + env(safe-area-inset-left));background:#0b1220;border-top:1px solid #344965}
+ .actionbar>button{grid-column:span 2;padding:8px 4px;font-size:14px}.sheet{left:12px;right:12px;max-height:60vh;overflow:auto}.sheet button{padding:6px;font-size:13px}.toast{z-index:4}.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.ico{margin-right:8px}
+ .actionbar #attackBtn,.actionbar #dodgeBtn,.actionbar #skillBtn{grid-column:span 2;min-height:52px;font-size:16px}
+ .actionbar #reviveBtn{grid-column:1/-1;order:-1;min-height:52px;font-size:17px}
+ body:not(.fight) .actionbar>button{grid-column:span 3}.fight footer{display:none}.fight .actionbar>button{grid-column:span 3}.fight .actionbar.rest #enterBtn,.fight .actionbar.rest #townBtn{min-height:52px;font-size:16px}.fight .actionbar.rest #potionBtn{grid-column:1/-1;order:1}
+ .actionbar.dead #attackBtn,.actionbar.dead #dodgeBtn,.actionbar.dead #skillBtn{display:none}
+ .toast{display:block;position:absolute;left:12px;right:12px;bottom:100%;margin:0 auto 8px;max-width:420px;padding:10px 14px;border-radius:10px;background:#f4f7ff;color:#0b1220;font-size:14px;font-weight:700;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none}
+ .toast.show{opacity:1}
+}
+/* 세로 폰 */
+@media(max-width:760px){
+ main{grid-template-columns:minmax(0,1fr)}
+ .stats{grid-template-columns:repeat(6,minmax(0,1fr))}.stat{grid-column:span 2;padding:5px 10px;white-space:nowrap}.stat:nth-child(-n+2),.stat:nth-child(n+6){grid-column:span 3}.stat:nth-child(n+3) b{display:inline;margin-left:5px}
+ .scene{min-height:290px;padding:12px}.log{height:76px}
+}
+/* 가로 폰 */
+@media(max-height:500px){
+ .wrap{padding-top:calc(6px + env(safe-area-inset-top));padding-bottom:calc(76px + env(safe-area-inset-bottom))}
+ .sub{display:none}h1{font-size:18px}.tag{padding:3px 10px}
+ .stats{grid-template-columns:minmax(0,1.55fr) minmax(0,1.3fr) repeat(3,minmax(0,.85fr)) minmax(0,1.3fr) minmax(0,.8fr);margin:5px 0}.stat{white-space:nowrap}.stat,.stat:nth-child(-n+2),.stat:nth-child(n+6){grid-column:auto;padding:3px 8px}.stat b{display:inline;font-size:14px;margin-left:4px}.stat span{font-size:11px}.stat:first-child{position:relative}#xptext{position:absolute;top:6px;right:8px}.bar{height:4px;margin-top:2px}
+ main{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+ .scene{min-height:0;padding:6px 10px}.battle{min-height:0}.fighter{font-size:40px;line-height:1.15}.warn{min-height:22px;font-size:14px}.log{height:44px;padding:4px 8px;line-height:1.45}
+ .timing{height:6px;margin-bottom:2px}.fighter .boss{height:1.4em;margin-top:0}
+ .actionbar{grid-template-columns:repeat(6,minmax(0,1fr));padding-top:6px;padding-bottom:calc(6px + env(safe-area-inset-bottom))}
+ .sheet{grid-template-columns:repeat(4,minmax(0,1fr))}.actionbar>button,.actionbar #attackBtn,.actionbar #dodgeBtn,.actionbar #skillBtn{grid-column:auto;min-height:44px;font-size:14px}.actionbar #reviveBtn{grid-column:span 3;min-height:44px}
+ body:not(.fight) .actionbar>button{grid-column:span 3}body:not(.fight) .actionbar.dead>button,body:not(.fight) .actionbar.dead #reviveBtn{grid-column:span 2}.fight .actionbar>button{grid-column:auto}.fight .actionbar #townBtn,.fight .actionbar.rest>button,.fight .actionbar.rest #potionBtn{grid-column:span 2;order:0;min-height:44px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+ <div class="top"><div><h1>⚔️ 전설의 던전</h1><div class="sub">마을에서 준비하고, 던전을 정복해 전설의 용사가 되어라!</div></div><div class="tag" id="location">🏘️ 초보자 마을</div></div>
+ <section class="stats">
+  <div class="stat"><span>레벨</span><b id="level">1</b><div class="bar xp"><i id="xpbar"></i></div><span id="xptext">0 / 50 EXP</span></div>
+  <div class="stat"><span>체력</span><b id="hp">100 / 100</b><div class="bar"><i id="hpbar"></i></div></div>
+  <div class="stat"><span>공격력</span><b id="atk">10</b></div>
+  <div class="stat"><span>방어력</span><b id="def">10</b></div>
+  <div class="stat"><span>민첩</span><b id="agi">30</b></div>
+  <div class="stat"><span>골드</span><b id="gold">100 G</b></div>
+  <div class="stat"><span>광석</span><b id="ore">0개</b></div>
+ </section>
+ <main>
+  <section>
+   <div class="scene forest" id="scene">
+    <div class="scenehead"><span class="tag" id="zoneTitle">🌳 초록 숲 · 1층</span><span class="tag" id="enemyHp">몬스터 HP 25</span></div>
+    <div class="battle" id="battle"><div class="slot"><div class="fighter" id="hero"></div><b>용사</b> <span class="fx" id="heroFx"></span><div class="gauge"><span id="gaugeText">행동 게이지 0 / 100</span><div class="bar"><i id="gaugeBar"></i></div></div></div><div class="vs">VS</div><div class="slot"><div class="fighter" id="monster"></div><span class="enemyname" id="enemyName">숲 슬라임</span> <span class="fx" id="enemyFx"></span><div id="enemyInfo"><div class="gauge"><span id="egaugeText"></span><div class="bar"><i id="egaugeBar"></i></div></div><div class="mstats" id="enemyStats"></div></div></div></div>
+    <div><div class="timing" id="timing" aria-hidden="true"><i id="timingOk"></i><i class="best" id="timingBest"></i><b id="timingBar"></b></div><div class="warn" id="warning">던전에 입장해 몬스터와 싸워라!</div><div class="log" id="log">루카스: 용사여, 던전의 평화를 되찾아다오!</div></div>
+   </div>
+   <div class="actions actionbar" id="actionBar">
+    <button class="primary" id="attackBtn" onclick="attack()">⚔️ 공격</button>
+    <button id="skillBtn" onpointerdown="skillPress()" onclick="skillButton()">✨ 기술</button>
+    <button class="good" id="dodgeBtn" onpointerdown="dodge()" onclick="dodge()" disabled>💨 회피</button>
+    <button id="potionBtn" onclick="togglePotions()">🧪 물약 사용</button>
+    <button id="enterBtn" onclick="enterDungeon()">🚪 던전 입장</button>
+    <button id="townBtn" onclick="returnTown()">🏘️ 마을 귀환</button>
+    <button class="danger" id="reviveBtn" onclick="revive()" hidden>✨ 부활</button>
+    <div class="sheet" id="potionSheet" hidden></div>
+    <div class="sheet" id="skillSheet" hidden></div>
+    <div class="toast" id="toast" role="status"></div>
+   </div>
+   <div class="panel" id="zonePanel" style="margin-top:12px"><h2>🗺️ 던전 지역 선택</h2><div class="actions">
+    <button onclick="changeZone(0)">🌳 초록 숲 (Lv.1)</button><button onclick="changeZone(1)">🌋 화산 (Lv.5)</button><button onclick="changeZone(2)">❄️ 얼음 동굴 (Lv.10)</button><button onclick="changeZone(3)">🏰 암흑 성 (Lv.15)</button>
+   </div></div>
+  </section>
+  <aside class="side">
+   <div class="panel"><h2>📈 능력치 성장 · 남은 포인트 <span id="pointsLeft">0</span></h2><div id="growth"></div></div>
+   <div class="panel"><h2>🎓 학교</h2><div id="school"></div></div>
+   <div class="panel"><h2>🏪 상점</h2><div class="tabs" id="shopTabs"></div><div id="shop"></div></div>
+   <div class="panel"><h2>🎒 인벤토리 & 장비</h2><div id="inventory"></div></div>
+   <div class="panel"><h2>🛠️ 대장간</h2><div class="item"><div>강철 검 제작<small>공격력 +8 · 광석 3개, 100G</small></div><button onclick="craft()">제작</button></div><div class="item"><div>무기 강화<small>공격력 +3 · 광석 1개, 단계별 골드</small></div><button onclick="upgrade()">강화</button></div></div>
+   <div class="panel"><h2>🐾 펫 상점</h2><div class="item"><div>수수께끼 펫 알<small>500G · 부화 확률에 따라 펫 획득</small></div><button onclick="buyEgg()">알 구매</button></div><div id="pets"></div></div>
+   <div class="panel"><h2>📜 루카스의 퀘스트</h2><div id="quests"></div></div>
+   <div class="panel"><h2>📖 모험 기록</h2><div id="record">처치한 몬스터: 0마리<br>보스 처치: 0마리</div></div>
+   <div class="panel"><h2>💾 저장 관리</h2>
+    <div class="item"><div class="grow">저장하기<small>지금 진행 상황을 코드로 만들어 복사한다. 메모장 등에 붙여 넣어 보관하자.</small></div><button onclick="exportSave()">저장하기</button></div>
+    <textarea class="code" id="saveOut" readonly hidden aria-label="저장 코드"></textarea>
+    <div class="item"><div class="grow">가져오기<small id="importInfo">저장 코드를 아래에 붙여 넣고 누른다.</small></div><button id="importBtn" onclick="importSave()">가져오기</button></div>
+    <textarea class="code" id="saveIn" placeholder="LD1. 로 시작하는 저장 코드" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="가져올 저장 코드"></textarea>
+    <div class="actions" id="importAsk" hidden><button class="danger" onclick="confirmImport(true)">바꾸기</button><button onclick="confirmImport(false)">취소</button></div>
+   </div>
+  </aside>
+ </main>
+ <footer>전설의 던전 v1.12 · 브라우저에서 자동 저장됩니다 (같은 기기/브라우저)</footer>
+</div>
+<script>
+const $=id=>document.getElementById(id);
+// 몬스터: [이름, 아이콘, 체력, 공격력, 골드, 방어력, 민첩]
+const zones=[
+ {name:"초록 숲",icon:"🌳",level:1,cls:"forest",m:[["숲 슬라임","🟢",25,5,12,0,10],["숲 늑대","🐺",38,8,17,5,45],["고블린 전사","👺",48,10,22,10,25]],boss:["숲의 정령","🌳",180,22,100,20,30]},
+ {name:"화산",icon:"🌋",level:5,cls:"volcano",m:[["화염 박쥐","🦇",65,13,30,10,60],["화염 악마","👹",85,17,38,25,40],["용암 골렘","🗿",105,20,45,60,10]],boss:["화염 군주","🔥",320,35,180,45,45]},
+ {name:"얼음 동굴",icon:"❄️",level:10,cls:"ice",m:[["얼음 늑대","🐺",120,23,52,25,70],["서리 마법사","🧙‍♂️",145,27,60,20,50],["얼음 골렘","🧊",175,30,70,80,15]],boss:["예티","🦍",500,48,260,65,50]},
+ {name:"암흑 성",icon:"🏰",level:15,cls:"dark",m:[["망령 기사","💀",210,35,85,70,35],["어둠의 마수","👾",245,40,95,45,75],["암흑 드래곤","🐉",290,45,110,75,50]],boss:["암흑 군주","👁️",850,70,500,90,60]}
+];
+const quests=[
+ {name:"숲의 정리",desc:"숲 몬스터 3마리 처치",need:3,key:"forest"},
+ {name:"광부의 부탁",desc:"광석 4개 획득",need:4,key:"ore"},
+ {name:"불꽃의 위협",desc:"화산 몬스터 3마리 처치",need:3,key:"volcano"},
+ {name:"얼음의 위협",desc:"얼음 몬스터 3마리 처치",need:3,key:"ice"},
+ {name:"보스 사냥꾼",desc:"보스 2마리 처치",need:2,key:"boss"},
+ {name:"마지막 관문",desc:"암흑 성 몬스터 5마리 처치",need:5,key:"dark"}
+];
+
+// ---------- 장비 데이터 ----------
+// 무기 소재: [이름, 밝은 색, 어두운 색, 무게, 공격력, 가격]
+const METALS={
+ wood:["나무","#b98349","#7a4f27",1,4,60],stone:["돌","#a3a3a3","#6b6b6b",3,7,150],iron:["철","#ececec","#a0a0a0",3,12,350],
+ silver:["은","#c3d6ee","#7f9bbd",2,17,700],gold:["금","#ffd84a","#c08a1a",4,22,1200],diamond:["다이아몬드","#5ef0e0","#249c91",3,32,2500],
+ netherite:["네더라이트","#7d6877","#43353f",5,45,5000]
+};
+// 방어구: [구분, 이름, 밝은 색, 어두운 색, 방어력, 민첩, 가격]
+// 구분은 소재의 무게로 정한다. 천·가죽·나무·가벼운 금속 = 경갑(light), 돌·무거운 금속·보석 = 중갑(heavy)
+const CLASS_NAME={light:"경갑",heavy:"중갑"};
+const ARMORS={
+ wool:["light","양털 천옷","#f1ead8","#c4b896",2,5,50],leather:["light","가죽 갑옷","#b06a35","#74421d",4,8,180],wood:["light","나무 갑옷","#c99a5b","#7a4f27",6,6,250],
+ silk:["light","거미줄 비단옷","#d9c8ff","#9c86cf",7,12,500],chain:["light","사슬 갑옷","#9fb0bd","#5f6f7c",11,16,1200],silver:["light","은 갑옷","#c3d6ee","#7f9bbd",13,18,2000],phantom:["light","팬텀 막 갑옷","#6fd3c0","#2d7f78",16,22,3000],
+ stone:["heavy","돌 갑옷","#a3a3a3","#6b6b6b",26,-8,150],iron:["heavy","철 갑옷","#ececec","#a0a0a0",40,-8,350],steel:["heavy","강철 갑옷","#8fa9c9","#4f6a8c",56,-8,700],
+ gold:["heavy","금 갑옷","#ffd84a","#c08a1a",74,-10,1200],diamond:["heavy","다이아몬드 갑옷","#5ef0e0","#249c91",106,-8,2500],netherite:["heavy","네더라이트 갑옷","#7d6877","#43353f",150,-12,5000]
+};
+const ITEMS={
+ starter_sword:{slot:"weapon",type:"sword",name:"초보자 검",c:"#cfd6e0",d:"#8d97a6"},
+ steel_sword:{slot:"weapon",type:"sword",name:"강철 검",atk:8,c:"#9db7d6",d:"#5b7698"},
+ flame_sword:{slot:"weapon",type:"sword",name:"화염의 검",atk:25,c:"#ff9a3d",d:"#d6361f",fx:"flame"},
+ dragon_sword:{slot:"weapon",type:"sword",name:"용의 전설검",atk:50,c:"#7dffb0",d:"#1f9e63",fx:"dragon"},
+ hero_armor:{slot:"armor",type:"heavy",name:"용사의 갑옷",hp:30,def:12,c:"#5b8cff",d:"#2c4fb0",fx:"cape"}
+};
+const SHOP={sword:[],bow:[],knuckle:[],light:[],heavy:[]};
+const TABS=[["sword","🗡️ 칼"],["bow","🏹 활"],["knuckle","👊 너클"],["light","🧥 경갑"],["heavy","🛡️ 중갑"],["potion","🧪 물약"]];
+function addShop(id,it){ITEMS[id]=it;SHOP[it.type].push(id)}
+Object.keys(METALS).forEach((k,i)=>{
+ let [n,c,d,w,t,price]=METALS[k];
+ addShop(k+"_sword",{slot:"weapon",type:"sword",name:n+" 칼",atk:t,agi:-(2+2*w),price,c,d});
+ addShop(k+"_bow",{slot:"weapon",type:"bow",name:n+" 활",atk:Math.floor(t*.75),agi:3+2*i,price,c,d});
+ addShop(k+"_knuckle",{slot:"weapon",type:"knuckle",name:n+" 너클",atk:Math.floor(t*.5),agi:6+4*i,price,c,d});
+});
+Object.keys(ARMORS).forEach(k=>{let [type,name,c,d,df,ag,price]=ARMORS[k];addShop(k+"_armor",{slot:"armor",type,name,def:df,agi:ag,price,c,d})});
+const EFFECT_TURNS=4;
+const POTIONS={
+ heal:{kind:"회복",icon:"🧪",name:"회복 물약",desc:"체력 50 회복",heal:50,price:40},
+ heal2:{kind:"회복",icon:"💖",name:"상급 회복 물약",desc:"체력 150 회복",heal:150,price:120},
+ power:{kind:"버프",icon:"💪",name:"힘의 물약",desc:"4턴 동안 공격력 +30%",buff:1,price:80},
+ guard:{kind:"버프",icon:"🛡️",name:"저항의 물약",desc:"4턴 동안 방어력 +50%",buff:1,price:80},
+ haste:{kind:"버프",icon:"👟",name:"신속의 물약",desc:"4턴 동안 민첩 +50%",buff:1,price:80},
+ weak:{kind:"디버프",icon:"🥀",name:"나약함의 물약",desc:"4턴 동안 몬스터 공격력 -30%",debuff:1,price:80},
+ corrode:{kind:"디버프",icon:"🫠",name:"부식의 물약",desc:"4턴 동안 몬스터 방어력 -50%",debuff:1,price:80},
+ slow:{kind:"디버프",icon:"🕸️",name:"구속의 물약",desc:"4턴 동안 몬스터 민첩 -50%",debuff:1,price:80}
+};
+// 몬스터가 거는 상태 이상. 보스는 셋 중 무작위.
+const AILMENTS={stun:{icon:"💫",name:"기절",turns:2},poison:{icon:"☠️",name:"독",turns:3},slow:{icon:"🐌",name:"슬로우",turns:3}};
+const INFLICTS={"숲 슬라임":"poison","숲 늑대":"slow","고블린 전사":"stun","화염 박쥐":"poison","화염 악마":"slow","용암 골렘":"stun","얼음 늑대":"slow","서리 마법사":"stun","얼음 골렘":"slow","망령 기사":"stun","어둠의 마수":"poison","암흑 드래곤":"poison"};
+// 몬스터 공격: [이름, 아이콘, 예고 시간(ms), 피해 배율, 유형, 색]. 보스의 마지막 공격은 2페이즈 전용.
+const MOVES={
+ "숲 슬라임":[["끈적 박치기","💥",1200,1.2,"lunge","nature"],["통통 내려찍기","💢",1700,1.6,"slam","nature"]],
+ "숲 늑대":[["할퀴기","💨",900,1.1,"lunge","hit"],["물어뜯기","💥",1400,1.7,"lunge","hit"]],
+ "고블린 전사":[["몽둥이 휘두르기","💥",1200,1.2,"swing","hit"],["풀스윙","💢",1700,1.6,"swing","hit"]],
+ "숲의 정령":[["나뭇가지 휘두르기","🌿",1100,1.2,"swing","nature"],["가시 포자","✨",1350,1.4,"magic","nature"],["뿌리 강타","💢",1600,1.6,"slam","nature"],["숲의 분노","🌪️",1800,1.8,"magic","nature"]],
+ "화염 박쥐":[["급강하","💨",900,1.2,"lunge","fire"],["불똥 뱉기","🔥",1400,1.8,"magic","fire"]],
+ "화염 악마":[["삼지창 휘두르기","🔱",1100,1.3,"swing","fire"],["화염구","🔥",1500,1.7,"magic","fire"]],
+ "용암 골렘":[["용암탄","🔥",1200,1.3,"magic","fire"],["화산 낙하","🌋",1800,1.7,"slam","fire"]],
+ "화염 군주":[["불꽃 할퀴기","🔥",1100,1.3,"lunge","fire"],["파이어볼","🔥",1350,1.5,"magic","fire"],["불꽃 강타","💢",1600,1.7,"slam","fire"],["화염방사","🌋",1700,1.9,"breath","fire"]],
+ "얼음 늑대":[["서리 이빨","💨",900,1.2,"lunge","ice"],["냉기 숨결","❄️",1400,1.7,"breath","ice"]],
+ "서리 마법사":[["얼음 화살","❄️",1000,1.2,"magic","ice"],["눈보라","🌨️",1700,1.7,"magic","ice"]],
+ "얼음 골렘":[["빙판 돌진","💨",1300,1.25,"lunge","ice"],["얼음 강타","❄️",1800,1.65,"slam","ice"]],
+ "예티":[["주먹질","👊",1000,1.2,"lunge","ice"],["얼음 강타","❄️",1400,1.45,"slam","ice"],["냉기 숨결","❄️",1650,1.7,"breath","ice"],["내리꽂기","💥",1800,1.85,"slam","ice"]],
+ "망령 기사":[["저주받은 검","🗡️",1000,1.5,"swing","dark"],["사령의 일격","💀",1600,2.1,"swing","dark"]],
+ "어둠의 마수":[["그림자 습격","💨",950,1.5,"lunge","dark"],["공허 구체","🔮",1500,2.1,"magic","dark"]],
+ "암흑 드래곤":[["발톱","💥",1050,1.5,"lunge","dark"],["암흑 브레스","🐉",1650,2.1,"breath","dark"]],
+ "암흑 군주":[["암흑 손톱","💨",1100,1.6,"lunge","dark"],["암흑 에너지","🔮",1350,1.8,"magic","dark"],["암흑 강타","💢",1650,2,"slam","dark"],["암흑 에너지파","☄️",1800,2.2,"breath","dark"]]
+};
+const FXC={hit:["#ffffff","#ffd166"],nature:["#dcff8a","#4f9e3a"],fire:["#ffd84a","#ff5a2d"],ice:["#effcff","#58c4ee"],dark:["#dfb0ff","#6f35b8"]}; // [밝은 색, 어두운 색]
+const MOTION={lunge:["m-lunge",300],swing:["m-swing",420],slam:["m-slam",450],magic:["m-cast",420],breath:["m-cast",450]}; // [모션, 시작부터 닿을 때까지 ms]
+const MWEAPON={"고블린 전사":"club","숲의 정령":"branch","화염 악마":"trident","망령 기사":"sword"};
+// 회피 막대: [끝에서 끝까지 가는 시간(ms), 회피(초록) 폭 %, 완벽 회피(금색) 폭 %]
+const TIMING={
+ "숲 슬라임":[1000,30,10],"숲 늑대":[600,32,11],"고블린 전사":[850,28,9],"숲의 정령":[850,24,8],
+ "화염 박쥐":[600,30,10],"화염 악마":[850,24,8],"용암 골렘":[1000,22,8],"화염 군주":[750,22,7],
+ "얼음 늑대":[550,28,9],"서리 마법사":[800,21,7],"얼음 골렘":[950,19,7],"예티":[700,20,7],
+ "망령 기사":[700,20,7],"어둠의 마수":[600,22,7],"암흑 드래곤":[650,20,7],"암흑 군주":[600,19,7]
+};
+const PERFECT_GAUGE=20;
+const WALL_RATE=.25,WALL_DAMAGE=.5; // 숲의 정령이 나무벽을 세울 확률, 벽이 있을 때 용사가 주는 피해 배율
+// 무기 숙련도와 특수 기술
+const MASTERY={sword:["🗡️","검술","칼"],bow:["🏹","궁술","활"],knuckle:["👊","권술","너클"]};
+const MAX_PROF=500,MAX_SKILL=5;
+// hits: 타격마다의 피해 배율, cd: 재사용 대기 턴, act: 용사의 동작
+const SKILLS={
+ double_thrust:{type:"sword",need:30,cost:300,icon:"🗡️",name:"2단 찌르기",desc:"빠르게 두 번 찌른다",hits:[.75,.75],cd:3,act:"thrust"},
+ parry:{type:"sword",need:100,cost:1000,icon:"🛡️",name:"패링",desc:"금색 칸에서 받아 치고 반격한다",hits:[1.6],cd:3,act:"parry"},
+ dash_slash:{type:"sword",need:250,cost:2500,icon:"⚔️",name:"돌진 베기",desc:"돌진해 크게 벤다",hits:[2.2],cd:5,act:"dashslash"},
+ rapid_shot:{type:"bow",need:30,cost:300,icon:"🏹",name:"연속 사격",desc:"화살 두 발을 잇달아 쏜다",hits:[.75,.75],cd:3,act:"shoot"},
+ bind_arrow:{type:"bow",need:100,cost:1000,icon:"🕸️",name:"속박 화살",desc:"몬스터 행동 게이지 -50",hits:[1.2],drain:50,cd:4,act:"shoot"},
+ pierce_shot:{type:"bow",need:250,cost:2500,icon:"🎯",name:"관통 사격",desc:"몬스터 방어력 절반 무시",hits:[1.8],pierce:.5,cd:5,act:"shoot"},
+ flurry:{type:"knuckle",need:30,cost:300,icon:"👊",name:"연타",desc:"주먹을 세 번 내지른다",hits:[.55,.55,.55],cd:3,act:"punch"},
+ crush_fist:{type:"knuckle",need:100,cost:1000,icon:"💥",name:"붕권",desc:"몬스터 행동 게이지 -50",hits:[1.2],drain:50,cd:4,act:"smash"},
+ final_blow:{type:"knuckle",need:250,cost:2500,icon:"🌟",name:"회심의 일격",desc:"온 힘을 실어 한 방 친다",hits:[2.2],cd:5,act:"smash"}
+};
+const ARROW_MS=260,REACH={shoot:ARROW_MS,dashslash:175,smash:225}; // 동작을 시작하고 몬스터에 닿을 때까지 ms
+const STATS={atk:["공격력",10,2],def:["방어력",10,3],agi:["민첩",30,5]}; // [이름, 기본값, 포인트당 상승]
+const POINTS_PER_LEVEL=2;
+
+// ---------- 상태 / 저장 ----------
+const SAVE_VERSION=3;
+let s={saveVersion:SAVE_VERSION,level:1,xp:0,hp:100,gold:100,ore:0,points:0,sp:{atk:0,def:0,agi:0},zone:0,floor:1,dungeon:false,rest:false,enemy:null,busy:false,dead:false,weapon:"starter_sword",armor:null,upgrade:0,items:{starter_sword:1},potions:{heal:2},buffs:{},ail:{},stunGuard:0,pets:[],pet:null,kills:0,bossKills:0,counts:{forest:0,ore:0,volcano:0,ice:0,boss:0,dark:0},claimed:[],eggs:0,gauge:0,extra:0,prof:{sword:0,bow:0,knuckle:0},skills:{},cd:{}};
+let token=0,armId=0,parriedAt=-1e9,patternTimer=null,motionTimer=null,skillsOpen=false,toastTimer=null,saveWarned=false,shopTab="sword",potionsOpen=false,oldSave=false;
+const phone=matchMedia("(max-width:760px),(max-height:500px)");
+function save(){try{localStorage.setItem("legendDungeonSave",JSON.stringify(s))}catch(e){if(!saveWarned){saveWarned=true;log("⚠️ 이 브라우저에서는 진행 상황이 저장되지 않아! 개인정보 보호 모드인지 확인해줘.")}}}
+function load(){
+ try{
+  // v1.4까지의 방어구 id(_light/_heavy)를 새 id(_armor)로 읽는다.
+  let d=JSON.parse((localStorage.getItem("legendDungeonSave")||"null").replace(/_(light|heavy)"/g,'_armor"'));
+  // 개발 중에는 저장 버전이 다르면 새 게임으로 시작한다.
+  if(d&&d.saveVersion===SAVE_VERSION)s={...s,...d,counts:{...s.counts,...d.counts},prof:{...s.prof,...d.prof}};
+  else if(d)oldSave=true;
+ }catch(e){}
+ // 전투 도중의 잠금 상태가 저장됐을 수 있으므로, 다시 열면 항상 풀어준다.
+ s.busy=false;s.enemy=null;delete s.ail.stun;resetGauge();
+}
+
+// ---------- 저장 옮기기 ----------
+let pendingSave=null;
+function hashText(t){let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return h.toString(36)}
+function exportCode(){let body=btoa(unescape(encodeURIComponent(JSON.stringify(s))));return "LD1."+body+"."+hashText(body)}
+function readCode(text){
+ let p=text.replace(/\s/g,"").split("."),d;
+ if(!p[0])throw new Error("저장 코드를 먼저 붙여 넣어줘!");
+ if(p[0]!=="LD1"||p.length!==3)throw new Error("저장 코드가 아니야! LD1. 부터 끝까지 전부 복사했는지 확인해줘.");
+ if(hashText(p[1])!==p[2])throw new Error("코드가 잘렸거나 바뀌었어! 다시 복사해줘.");
+ try{d=JSON.parse(decodeURIComponent(escape(atob(p[1]))))}catch(e){throw new Error("저장 코드를 읽을 수 없어!")}
+ if(!d||d.saveVersion!==SAVE_VERSION)throw new Error("다른 버전의 저장 코드라 가져올 수 없어!");
+ return cleanSave(d);
+}
+// 밖에서 온 데이터이므로 게임이 아는 값만 골라 담는다.
+function cleanSave(d){
+ let int=(v,min,max)=>typeof v==="number"&&isFinite(v)?Math.max(min,Math.min(max,Math.floor(v))):min,own=(o,k)=>o&&typeof o==="object"&&Object.prototype.hasOwnProperty.call(o,k)?o[k]:undefined;
+ let pick=(o,keys,min,max)=>{let r={};keys.forEach(k=>r[k]=int(own(o,k),min,max));return r},some=(o,keys,max)=>{let r=pick(o,keys,0,max);keys.forEach(k=>{if(!r[k])delete r[k]});return r};
+ let big=1e9,items=some(d.items,Object.keys(ITEMS),big),worn=(id,slot)=>typeof id==="string"&&items[id]&&ITEMS[id].slot===slot?id:null;
+ let list=v=>Array.isArray(v)?v:[],level=int(d.level,1,999),zone=int(d.zone,0,zones.length-1);
+ let pets=list(d.pets).slice(0,500).map(p=>PETS.find(q=>p&&q.name===p.name)).filter(p=>p).map(p=>({name:p.name,icon:p.icon,atk:p.atk}));
+ return{saveVersion:SAVE_VERSION,level,xp:int(d.xp,0,level*50-1),hp:int(d.hp,d.dead===true?0:1,big),gold:int(d.gold,0,big),ore:int(d.ore,0,big),points:int(d.points,0,big),sp:pick(d.sp,Object.keys(STATS),0,1e6),
+  zone:zones[zone].level<=level?zone:0,floor:int(d.floor,1,1e4),dungeon:false,rest:false,enemy:null,busy:false,dead:d.dead===true,weapon:worn(d.weapon,"weapon"),armor:worn(d.armor,"armor"),upgrade:int(d.upgrade,0,10),
+  items,potions:some(d.potions,Object.keys(POTIONS),big),buffs:{},ail:{},stunGuard:0,pets,pet:pets.some(p=>p.name===d.pet)?d.pet:null,kills:int(d.kills,0,big),bossKills:int(d.bossKills,0,big),
+  counts:pick(d.counts,["forest","ore","volcano","ice","boss","dark"],0,big),claimed:quests.map((q,i)=>i).filter(i=>list(d.claimed).indexOf(i)>=0),eggs:int(d.eggs,0,big),gauge:0,extra:0,
+  prof:pick(d.prof,Object.keys(MASTERY),0,MAX_PROF),skills:some(d.skills,Object.keys(SKILLS),MAX_SKILL),cd:{}};
+}
+function exportSave(){
+ if(s.dungeon)return;
+ let e=$("saveOut"),done=false;e.hidden=false;e.value=exportCode();e.focus();e.setSelectionRange(0,e.value.length);
+ try{done=document.execCommand("copy")}catch(x){}
+ log(done?"💾 저장 코드를 복사했어! 메모장이나 메신저에 붙여 넣어 보관해줘.":"💾 저장 코드를 만들었어! 아래 코드를 길게 눌러 모두 복사해줘.");
+}
+function importSave(){
+ if(s.dungeon)return;
+ try{pendingSave=readCode($("saveIn").value)}catch(e){pendingSave=null;$("importAsk").hidden=true;$("importInfo").textContent=e.message;log("⚠️ "+e.message);return}
+ let d=pendingSave;$("importInfo").textContent=`Lv.${d.level} · ${d.gold}G · ${zones[d.zone].name} ${d.floor}층. 지금 진행 상황(Lv.${s.level} · ${s.gold}G)은 사라져! 바꿀까?`;$("importAsk").hidden=false;
+}
+function confirmImport(yes){
+ if(yes&&pendingSave&&!s.dungeon){leaveBattle();s=pendingSave;potionsOpen=false;$("saveIn").value="";$("saveOut").hidden=true;$("importInfo").textContent="가져오기 완료!";render();save();setWarn("💾 저장을 가져왔다! 던전에 입장해봐!");log(`💾 가져오기 완료! Lv.${s.level}부터 이어서 시작해.`)}
+ else $("importInfo").textContent="저장 코드를 아래에 붙여 넣고 누른다.";
+ pendingSave=null;$("importAsk").hidden=true;
+}
+
+// ---------- 능력치 ----------
+function gear(k){let w=ITEMS[s.weapon],a=ITEMS[s.armor];return(w&&w[k]||0)+(a&&a[k]||0)}
+function baseStat(k){return STATS[k][1]+s.sp[k]*STATS[k][2]}
+function bonusStat(k){let b=gear(k);if(k==="atk"){let pet=s.pets.find(p=>p.name===s.pet);b+=(s.weapon?s.upgrade*3:0)+(pet?pet.atk:0)}return b}
+function maxhp(){return 100+12*(s.level-1)+gear("hp")}
+function atk(){return Math.floor((baseStat("atk")+bonusStat("atk"))*(s.buffs.power?1.3:1))}
+function def(){return Math.floor((baseStat("def")+bonusStat("def"))*(s.buffs.guard?1.5:1))}
+// 민첩 = 행동 게이지가 내 턴마다 차는 양. 게이지가 100이 되면 추가 공격 기회(s.extra)를 얻는다.
+function agi(){return Math.floor(Math.max(5,baseStat("agi")+bonusStat("agi"))*(s.buffs.haste?1.5:1)*(s.ail.slow?.7:1))}
+function eatk(){return Math.floor(s.enemy.damage*(s.enemy.debuffs.weak?.7:1))}
+function edef(){return Math.floor(s.enemy.def*(s.enemy.debuffs.corrode?.5:1))}
+function eagi(){return Math.floor(s.enemy.agi*(s.enemy.debuffs.slow?.5:1))}
+function reduce(raw,d){return Math.max(1,Math.floor(raw*100/(100+d)))}
+function resetGauge(){s.gauge=s.extra=0} // 행동 게이지는 지금 싸우는 몬스터에게만 쓸 수 있다.
+function tickEffects(){[s.buffs,s.cd,s.enemy&&s.enemy.debuffs].forEach(o=>{if(o)Object.keys(o).forEach(k=>{if(--o[k]<=0)delete o[k]})})}
+function gainXp(n){
+ s.xp+=n;let up=0;
+ while(s.xp>=s.level*50){s.xp-=s.level*50;s.level++;s.points+=POINTS_PER_LEVEL;up++}
+ if(up){s.hp=maxhp();log(`🎉 레벨 업! Lv.${s.level}이 되었다! 스탯 포인트 +${up*POINTS_PER_LEVEL}`)}
+}
+function addStat(k){if(s.points<=0){log("스탯 포인트가 없어!");return}s.points--;s.sp[k]++;log(`📈 ${STATS[k][0]} +${STATS[k][2]}! 남은 포인트 ${s.points}`);render();save()}
+
+// ---------- 숙련도 / 학교 ----------
+function weaponType(){let w=ITEMS[s.weapon];return w?w.type:null}
+function gainProf(type){
+ if(!type||s.prof[type]>=MAX_PROF)return;
+ let n=++s.prof[type],id=Object.keys(SKILLS).find(k=>SKILLS[k].type===type&&SKILLS[k].need===n);
+ if(id)log(`🎓 ${MASTERY[type][1]} 숙련도 ${n}! "${SKILLS[id].name}" 해금! 학교에서 배울 수 있어.`);
+}
+function critRate(type){return .05+s.prof[type]/MAX_PROF*.25}
+function critDamage(type){return 1.5+s.prof[type]/MAX_PROF*.5}
+function trainCost(id){let lv=s.skills[id]||0;return lv?SKILLS[id].cost*.5*lv:SKILLS[id].cost}
+function train(id){
+ let k=SKILLS[id],lv=s.skills[id]||0;
+ if(!k||lv>=MAX_SKILL)return;
+ if(s.prof[k.type]<k.need){log(`${MASTERY[k.type][1]} 숙련도 ${k.need}이 필요해!`);return}
+ if(!pay(trainCost(id)))return;
+ s.skills[id]=lv+1;log(lv?`🎓 ${k.name} Lv.${lv+1}! 피해가 커졌다.`:`🎓 ${k.name} 습득! ${MASTERY[k.type][2]}을(를) 들고 기술 버튼으로 쓸 수 있어.`);render();save();
+}
+function canParry(){let e=s.enemy;return !!(e&&e.telegraph&&!e.dodged&&!s.dead&&!s.ail.stun&&weaponType()==="sword"&&s.skills.parry&&!s.cd.parry)}
+// 예고 중 패링을 쓸 수 있으면 바로 패링, 아니면 기술 목록을 연다.
+// 패링은 버튼에 닿는 순간 판정하고, 손을 뗄 때 오는 click은 무시한다.
+function skillPress(){if(canParry()){parry();parriedAt=performance.now()}}
+function skillButton(){if(performance.now()-parriedAt<600){parriedAt=-1e9;return}if(canParry())parry();else{skillsOpen=!skillsOpen;potionsOpen=false;render()}}
+
+// ---------- 그림 ----------
+const px=(x,y,w,h,c)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}"/>`;
+function weaponArt(w){
+ if(!w)return"";
+ let {c,d}=w;
+ if(w.type==="bow")return px(18,3,2,1,d)+px(20,4,1,2,c)+px(21,6,1,3,c)+px(22,9,1,9,c)+px(21,18,1,3,c)+px(20,21,1,2,c)+px(18,23,2,1,d)+px(18,4,.5,19,"#f4f7ff")+px(21,12,2,3,d)+px(13,13,9,.8,"#e8d3a4")+px(22.5,12.4,2,2,d);
+ if(w.type==="knuckle")return px(3.5,16,5,3.5,c)+px(3.5,18.5,5,1,d)+px(15.5,16,5,3.5,c)+px(15.5,18.5,5,1,d)+px(20.5,16,1.5,1,c)+px(20.5,18,1.5,1,c)+px(8.5,16,1,1,c)+px(8.5,18,1,1,c);
+ let fx=w.fx==="flame"?px(17,3,1,3,"#ffd84a")+px(22,1,1,4,"#ffd84a")+px(22,7,1,2,"#ff6b3d")+px(17,9,1,2,"#ff6b3d"):w.fx==="dragon"?px(17,2,1,1,"#e9ff8a")+px(22,5,1,1,"#e9ff8a")+px(17,8,1,1,"#e9ff8a")+px(16,14,1,2,d)+px(23,14,1,2,d):"";
+ return fx+px(19,0,2,1,c)+px(18,1,2,14,c)+px(20,1,2,14,d)+px(16,15,8,1.5,"#8a5a2b")+px(19,16.5,2,4,"#5d3a1a");
+}
+function armorArt(a){
+ if(!a)return"";
+ let {c,d}=a;
+ if(a.type==="light")return px(8,11,8,8,c)+px(11.5,11,1,8,d)+px(8,17,8,1,d)+px(5,11,3,3,c)+px(16,11,3,3,c)+px(8,19,8,2,c)+px(8,24,3.5,2,d)+px(12.5,24,3.5,2,d)+px(7,3,10,1,d);
+ return px(6,-1,12,4,c)+px(6,3,2,7,c)+px(8,3,10,1,d)+px(11,-2,2,1,d)+px(7,11,10,9,c)+px(7,15,10,1,d)+px(11.5,11,1,9,d)+px(4,10,4,5,c)+px(4,14,4,1,d)+px(16,10,4,5,c)+px(16,14,4,1,d)+px(8,20,3.5,6,c)+px(12.5,20,3.5,6,c)+px(8,22,3.5,1,d)+px(12.5,22,3.5,1,d);
+}
+function monsterWeapon(k){
+ let wood="#8a5a2b",dark="#5d3a1a";
+ let a={club:px(2,0,6,2,wood)+px(1,2,8,8,wood)+px(7,2,2,8,dark)+px(3,10,4,4,wood)+px(4,14,2,8,dark)+px(0,4,1,2,"#d8d8d8")+px(3,5,1,2,"#d8d8d8")+px(9,7,1,2,"#d8d8d8"),
+  branch:px(4,2,2,20,dark)+px(1,4,3,2,wood)+px(6,7,3,2,wood)+px(0,1,3,3,"#6fbf4a")+px(4,0,3,3,"#8ad860")+px(7,4,3,3,"#6fbf4a"),
+  trident:px(4,3,2,19,"#5b2a2a")+px(0,0,2,6,"#ffb03a")+px(4,0,2,6,"#ffb03a")+px(8,0,2,6,"#ffb03a")+px(0,6,10,2,"#d6361f"),
+  sword:px(4,0,2,1,"#cfc6e6")+px(3,1,2,13,"#cfc6e6")+px(5,1,2,13,"#7d6b9e")+px(1,14,8,2,"#43353f")+px(4,16,2,5,"#2a2030")}[k];
+ return a?svg("0 0 10 22",a):"";
+}
+// 보스: docs/boss_img.png의 그림을 24x24칸 픽셀 그림으로 옮겼다.
+const BOSS_ART={
+ "숲의 정령":(()=>{let g="#6fc04c",l="#a4e37c",d="#3f8a34",b="#8a5a2f",k="#5a3719",n="#b27a45",x="#22160c";return px(8,-1,9,2,g)+px(5,0,14,7,g)+px(3,2,18,4,g)+px(6,1,4,2,l)+px(13,0,4,2,l)+px(4,3,3,2,l)+px(10,4,3,1,l)+px(16,3,3,2,l)+px(5,6,14,1,d)+px(3,5,2,1,d)+px(19,5,2,1,d)
+  +px(8,7,9,14,b)+px(15,7,2,14,k)+px(10,15,1,5,k)+px(13,16,1,4,k)+px(9,8,3,1,x)+px(13,8,3,1,x)+px(9,9,3,2,"#fff")+px(13,9,3,2,"#fff")+px(9,9,1.5,2,x)+px(13,9,1.5,2,x)+px(4,11,8,2,n)+px(4,12.4,8,.6,k)+px(9,14,5,1,x)
+  +px(17,12,3,2,b)+px(19,9,2,4,b)+px(21,6,1,4,b)+px(18,7,1,3,b)+px(22,9,2,1,b)+px(5,14,3,2,b)+px(3,12,2,3,b)+px(1,9,2,4,b)+px(4,9,1,3,b)+px(0,11,1,1,b)
+  +px(6,19,13,2,b)+px(4,20,3,3,b)+px(2,22,3,1,b)+px(8,20,2,4,b)+px(12,20,2,4,b)+px(17,20,3,3,k)+px(19,22,3,1,k)})(),
+ "화염 군주":(()=>{let r="#ee3b22",o="#ff8a2a",y="#ffd34d",p="#fff0a0",x="#3a120a";return px(6,2,12,10,r)+px(4,4,2,8,r)+px(18,4,2,8,r)+px(3,7,1,5,r)+px(20,7,1,5,r)+px(7,0,2,2,r)+px(11,-2,2,4,r)+px(15,0,2,2,r)+px(4,2,1,2,r)+px(19,2,1,2,r)
+  +px(7,3,10,9,o)+px(9,1,1,2,o)+px(14,1,1,2,o)+px(11,1,2,2,o)+px(8,5,8,7,y)+px(9,4,1,1,y)+px(11,3,2,2,y)+px(14,4,1,1,y)+px(8,6,3,2.5,"#fff")+px(13,6,3,2.5,"#fff")+px(8.5,6.8,1.3,1.5,x)+px(13.5,6.8,1.3,1.5,x)+px(8,5.5,3,.7,x)+px(13,5.5,3,.7,x)
+  +px(9,9.3,6,2,x)+px(9,9.3,1,1,"#fff")+px(11,9.3,1,1,"#fff")+px(13,9.3,1,1,"#fff")+px(10,10.3,1,1,"#fff")+px(12,10.3,1,1,"#fff")+px(14,10.3,1,1,"#fff")
+  +px(6,12,12,8,r)+px(7,12,10,8,y)+px(9,13,6,5,p)+px(3,12,4,3,r)+px(2,14,3,5,r)+px(3,14,1.5,4,y)+px(1,18,1,2,r)+px(3,19,1,2,r)+px(17,12,4,3,r)+px(19,14,3,5,r)+px(19.5,14,1.5,4,y)+px(20,19,1,2,r)+px(22,18,1,2,r)
+  +px(6,19,5,4,r)+px(7,19,3,3,y)+px(13,19,5,4,r)+px(14,19,3,3,y)+px(3,22,7,2,r)+px(5,22,4,1,y)+px(14,22,7,2,r)+px(15,22,4,1,y)})(),
+ "예티":(()=>{let w="#f7fbff",s="#bcd0df",t="#5fc3cf",d="#2f8c9c",x="#26343f";return px(4,-1,2,3,t)+px(5,1,2,4,t)+px(6,3,2,2,d)+px(18,-1,2,3,t)+px(17,1,2,4,t)+px(16,3,2,2,d)
+  +px(2,10,20,8,s)+px(4,8,16,9,w)+px(2,10,20,6,w)+px(7,2,10,10,w)+px(7,11,10,1,s)+px(8,4.5,2,1,x)+px(9.5,5.3,1.8,1,x)+px(14,4.5,2,1,x)+px(12.7,5.3,1.8,1,x)+px(9,6.3,1.6,1.4,x)+px(13.4,6.3,1.6,1.4,x)+px(11,7,2,1.6,t)+px(9.5,9.2,5,1.5,x)+px(10,9.2,1,1,"#fff")+px(13,9.2,1,1,"#fff")
+  +px(0,12,7,9,w)+px(6,14,1,7,s)+px(17,12,7,9,w)+px(17,14,1,7,s)+px(0,18,7,2,"#c5eef1")+px(17,18,7,2,"#c5eef1")+px(0,20,7,3,t)+px(17,20,7,3,t)+px(1.8,20,.7,4,d)+px(4.2,20,.7,4,d)+px(18.8,20,.7,4,d)+px(21.2,20,.7,4,d)+px(0,23,6,1,t)+px(18,23,6,1,t)
+  +px(8,17,3,3,s)+px(13,17,3,3,s)+px(8,19,3,2,t)+px(13,19,3,2,t)})(),
+ "암흑 군주":(()=>{let p="#b56ccb",l="#dba6ea",d="#74388f",x="#1b0a24";return px(9,-2,6,8,p)+px(8,-1,8,6,p)+px(9,-1,2,1,l)+px(8,4,8,1,d)+px(9.5,.5,5,3,"#fff")+px(10.5,0,3,4,"#fff")+px(11.2,1,1.8,2,x)
+  +px(8,7,8,10,p)+px(6,8.5,12,7,p)+px(7,7.5,10,9,p)+px(8,8,3,1,l)+px(7,15.5,10,1,d)+px(9.5,9.5,5,5,d)+px(10.5,10.3,3,3.4,x)+px(11.5,11.4,1,1,"#ff7bd5")
+  +px(4,7,1.6,2.5,l)+px(18.4,7,1.6,2.5,l)+px(2.5,10,2.8,5,p)+px(2.5,14,2.8,1,d)+px(18.7,10,2.8,5,p)+px(18.7,14,2.8,1,d)+px(.5,16,4,2.6,p)+px(0,18.6,1,2,l)+px(2,18.6,1,2.4,l)+px(4,18.6,1,1.6,l)+px(19.5,16,4,2.6,p)+px(19,18.6,1,1.6,l)+px(21,18.6,1,2.4,l)+px(23,18.6,1,2,l)
+  +px(9,17.6,6,1.4,p)+px(10,19,4,1,d)+px(6.5,18.5,2.6,4,p)+px(4.5,22.5,4.6,1.5,l)+px(14.9,18.5,2.6,4,p)+px(14.9,22.5,4.6,1.5,l)})()
+};
+// 일반 몬스터 (24x24칸)
+const wolfArt=(c,k,l,eye,spikes)=>px(4,2,2,4,c)+px(8,2,2,4,c)+px(8.4,3,1,2,k)+px(3,5,9,6,c)+px(0,7.5,5,3.5,l)+px(0,7.5,1.5,1.4,"#1c1a22")+px(4.5,6.2,2,1.6,eye)+px(5,6.2,.8,1.6,"#1c1a22")+px(1,10.2,4.5,.8,"#1c1a22")+px(2,11,.9,1.2,"#fff")+px(4,11,.9,1.2,"#fff")
+ +px(19,7,3,4,c)+px(20,4,3,5,c)+px(21,3,2,2,l)+px(12,17,2.5,5,k)+px(18,16,2.5,6,k)+px(9,10,11,8,c)+px(8,8,5,8,k)+px(9,10,3,5,c)+px(11,9,8,1.5,k)+px(12,16,7,2,l)+px(8,15,3.5,8,c)+px(15.5,16,3.5,7,c)+px(7,22,4.5,2,l)+px(14.5,22,4.5,2,l)+(spikes||"");
+const golemArt=(c,l,k,crack,eye,extra)=>px(8,1,8,7,c)+px(8,1,8,1.5,l)+px(4,7,16,11,c)+px(4,7,16,1.5,l)+px(5,16,14,2,k)+px(0,7,5,10,c)+px(0,7,5,1.5,l)+px(19,7,5,10,c)+px(19,7,5,1.5,l)+px(4,9,1,8,k)+px(19,9,1,8,k)+px(0,16,6,6,k)+px(.7,16.5,4.6,4.5,c)+px(18,16,6,6,k)+px(18.7,16.5,4.6,4.5,c)
+ +px(6,18,5,6,c)+px(13,18,5,6,c)+px(6,22.5,5,1.5,k)+px(13,22.5,5,1.5,k)+px(9,3.5,2.3,1.8,eye)+px(12.7,3.5,2.3,1.8,eye)+px(10,6.2,4,.9,k)+px(7,9.5,1.2,4,crack)+px(8,12.5,4,1.2,crack)+px(11,13,1.2,3,crack)+px(15,9,1.2,3,crack)+px(15.5,11,2.5,1.2,crack)+px(2,10,1.2,4,crack)+px(21,11,1.2,4,crack)+px(8,19.5,1.2,3,crack)+(extra||"");
+const MONSTER_ART={
+ "숲 슬라임":(()=>{let g="#58c957",l="#b5f59a",d="#2f8f3e",x="#17351d";return px(8,7,8,2,g)+px(5,9,14,3,g)+px(3,12,18,5,g)+px(1,16,22,7,g)+px(1,21,22,2.5,d)+px(6,10,4,2,l)+px(4.5,12,2,3,l)+px(17,18,2,2,l)+px(6.5,13,3,4,x)+px(13.5,13,3,4,x)+px(6.5,13,1.4,1.5,"#fff")+px(13.5,13,1.4,1.5,"#fff")+px(9,18,5.5,1.3,x)+px(10.5,19,2.5,.9,"#e8677a")})(),
+ "숲 늑대":wolfArt("#8b8f9c","#5f6371","#d8dbe2","#ffd84a"),
+ "고블린 전사":(()=>{let g="#7dbb45",d="#4f8229",x="#1c2412",v="#7a4a26",w="#fff";return px(0,4,3,2,g)+px(1,5,5,3,g)+px(3,7,3,2,d)+px(21,4,3,2,g)+px(18,5,5,3,g)+px(18,7,3,2,d)+px(7,0,10,2,g)+px(6,1,12,11,g)+px(6,10.5,12,1.5,d)+px(7.5,3.6,3.6,1.1,x)+px(12.9,3.6,3.6,1.1,x)+px(8,4.7,3,2.3,"#ffe24a")+px(13,4.7,3,2.3,"#ffe24a")+px(8.4,4.9,1.2,1.8,x)+px(13.4,4.9,1.2,1.8,x)+px(10.3,6.8,3.2,2,d)+px(8,9.2,8,1.2,x)+px(8.8,8.2,1.2,2,w)+px(14,8.2,1.2,2,w)
+  +px(7,12,10,8,v)+px(11,12,2,5,g)+px(7,17,10,1.7,"#3f2512")+px(11,17,2,1.7,"#ffd166")+px(3.5,12,3.5,6.5,g)+px(17,12,3.5,6.5,g)+px(3.5,15,3.5,1.2,v)+px(17,15,3.5,1.2,v)+px(7.5,20,3.5,2.5,g)+px(13,20,3.5,2.5,g)+px(6,22,5,2,"#3f2512")+px(13,22,5,2,"#3f2512")})(),
+ "화염 박쥐":(()=>{let r="#d8392b",d="#8c1d22",o="#ff9a2e",y="#ffe066",x="#2a0b0d";let wing=m=>[[7,7,3,6,d],[4,5,4,7,r],[1,3,4,7,r],[0,6,2,7,r],[3,11,2,4,r],[6,11,2,3.5,r],[1,2,2,1.5,o],[0,4,1.5,2,o],[4,4,3,1.2,o],[0,12.5,1.2,2,o],[3.3,14.5,1.2,1.6,o]].map(([a,b,w,h,c])=>px(m?24-a-w:a,b,w,h,c)).join("");return wing(0)+wing(1)+px(8.5,3,2.2,4,r)+px(13.3,3,2.2,4,r)+px(9,4,1,2,o)+px(14,4,1,2,o)+px(8,6,8,7,r)+px(9,12,6,6,d)+px(10,13,4,3.5,o)+px(9,8,2.4,2,y)+px(12.6,8,2.4,2,y)+px(9.4,8.4,1,1.4,x)+px(13,8.4,1,1.4,x)+px(9.8,11,4.4,1.1,x)+px(10.2,11.4,.9,1.6,"#fff")+px(12.9,11.4,.9,1.6,"#fff")+px(10,18,1.2,2,x)+px(12.8,18,1.2,2,x)})(),
+ "화염 악마":(()=>{let r="#d93a35",l="#f2685a",d="#8f1c26",h="#f3dcae",x="#2a0a10",w="#5a1626";return px(1,6,4,3,w)+px(0,8,5,7,w)+px(1,15,1.5,2,w)+px(3.5,15,1.5,2,w)+px(19,6,4,3,w)+px(19,8,5,7,w)+px(19,15,1.5,2,w)+px(21.5,15,1.5,2,w)+px(5,-1,2,3,h)+px(6,1,2,3,h)+px(17,-1,2,3,h)+px(16,1,2,3,h)+px(7,2,10,9,r)+px(8,4.2,3,1,x)+px(13,4.2,3,1,x)+px(8.3,5.2,2.6,1.8,"#ffe24a")+px(13.1,5.2,2.6,1.8,"#ffe24a")+px(8.8,5.4,1,1.5,x)+px(13.6,5.4,1,1.5,x)+px(9,8.3,6,1.3,x)+px(9.6,8.3,1,1.4,"#fff")+px(13.4,8.3,1,1.4,"#fff")+px(11,10.5,2,2,x)
+  +px(6,11.5,12,8,r)+px(8,12.5,3.6,3,l)+px(12.4,12.5,3.6,3,l)+px(11,16,2,1,d)+px(3,11.5,3,7.5,r)+px(18,11.5,3,7.5,r)+px(3,17.5,3,2,d)+px(18,17.5,3,2,d)+px(6.5,19,11,2,x)+px(7,20.5,4,3.5,d)+px(13,20.5,4,3.5,d)+px(6,22.8,5,1.2,x)+px(13,22.8,5,1.2,x)+px(18,20.5,4,1.3,r)+px(21,18,1.3,3,r)+px(20.4,16.8,2.5,1.4,"#ffb03a")})(),
+ "용암 골렘":golemArt("#5b4a4a","#7d6765","#33282b","#ff7a22","#ffe066",px(9,0,1.5,1.5,"#ff7a22")+px(13,-.8,1.8,2.3,"#ffb03a")+px(1,5.5,2,1.7,"#ff7a22")+px(21,5.5,2,1.7,"#ff7a22")),
+ "얼음 늑대":wolfArt("#a9dcf2","#5e9fc9","#f4fcff","#2f6fe0",px(12,6,1.8,3.5,"#effcff")+px(15,5,1.8,4.5,"#effcff")+px(18,7,1.6,3,"#effcff")+px(13,7.5,.8,2,"#58c4ee")+px(16,7,.8,2.5,"#58c4ee")),
+ "서리 마법사":(()=>{let b="#3f6fc9",d="#294b91",l="#8fc4ff",k="#f2c79b",w="#f4f9ff",x="#1c2740",i="#8fe6ff";return px(12,-2,3,2,b)+px(10,0,5,2,b)+px(9,2,7,2.5,b)+px(8,4,9,1.5,l)+px(5,5.5,15,1.7,d)+px(12,1,1.5,1.5,"#ffe066")+px(8,7,9,5,k)+px(9.3,8,1.4,1.8,x)+px(13.3,8,1.4,1.8,x)+px(8.8,7.1,2.4,.8,w)+px(12.8,7.1,2.4,.8,w)
+  +px(6,12,13,11,b)+px(5,20,15,4,b)+px(5,22.5,15,1.5,l)+px(11.5,17,2,5.5,d)+px(8,10.5,9,3,w)+px(9,13,7,3,w)+px(10.5,16,4,2,w)+px(11,10.8,2.5,.9,"#c98f6b")+px(3.5,12.5,4,5,b)+px(3.5,16.5,4,1.2,l)+px(17.5,12.5,4,5,b)+px(17.5,16.5,4,1.2,l)+px(1.8,7,1.6,17,"#7a5230")+px(1.2,14.5,3.3,2.4,k)+px(18.5,17.5,2.4,1.6,k)+px(.3,2.5,4.6,4.6,i)+px(1.3,1.5,2.6,6.6,i)+px(1.6,3,1.6,1.8,"#fff")})(),
+ "얼음 골렘":golemArt("#8fcdea","#e2f7ff","#4d8fb8","#effcff","#1f56c4",px(9,-1.5,1.8,3,"#e2f7ff")+px(12,-2.5,2,4,"#e2f7ff")+px(1,4,1.6,3.5,"#e2f7ff")+px(3,5,1.4,2.5,"#e2f7ff")+px(20,5,1.4,2.5,"#e2f7ff")+px(21.8,4,1.6,3.5,"#e2f7ff")),
+ "망령 기사":(()=>{let a="#8d93ad",l="#c6cbe0",d="#4b4f6b",n="#eee9d8",x="#17121f",p="#8d5bd6",q="#b98cf5";return px(11,-2.5,2.5,3.5,p)+px(13,-1.5,3,2,p)+px(5,12,15,8,"#46306e")+px(4,18,16,3,"#5d3f94")+px(4,21,2.5,3,p)+px(8,21,2,2,p)+px(11.5,21,2.5,3,p)+px(16,21,2,2,p)+px(18.5,21,1.5,3,p)
+  +px(7,1,10,4,a)+px(7,1,10,1.2,l)+px(6,4,12,1.4,d)+px(7.5,5.3,9,5,n)+px(8.5,10,7,2,n)+px(8.5,6,2.7,2.6,x)+px(12.8,6,2.7,2.6,x)+px(9.3,6.8,1.2,1.2,q)+px(13.6,6.8,1.2,1.2,q)+px(11.4,8.6,1.2,1.2,x)+px(9.6,10.4,.7,1.6,x)+px(11.6,10.4,.7,1.6,x)+px(13.6,10.4,.7,1.6,x)
+  +px(7,12,10,7,a)+px(11.3,12,1.4,7,d)+px(7,17.5,10,1.5,d)+px(3,11,5,3.5,l)+px(3,13.6,5,1.2,d)+px(16,11,5,3.5,l)+px(16,13.6,5,1.2,d)+px(3.5,14.8,3,4,a)+px(17.5,14.8,3,4,a)+px(3.3,18.3,3.4,1.8,d)+px(17.3,18.3,3.4,1.8,d)})(),
+ "어둠의 마수":(()=>{let p="#5f3f9e",l="#8a63d2",d="#36215f",e="#ff5ec4",x="#140a24";return px(4,2,2,4,l)+px(8,0,2,5,l)+px(13,-1,2,5,l)+px(18,2,2,4,l)+px(5,4,14,3,p)+px(3,6,18,11,p)+px(2,8,20,7,p)+px(4,5.5,15,1.2,l)+px(5,16,14,3,d)+px(6,7,3.6,3,x)+px(14,7,3.6,3,x)+px(10.4,5.6,3,2.4,x)+px(6.7,7.6,2,1.8,e)+px(14.7,7.6,2,1.8,e)+px(11,6,1.7,1.4,e)+px(5,11.5,14,4.8,x)+[5.5,8.3,11.1,13.9,16.7].map(v=>px(v,11.5,1.4,1.7,"#fff")).join("")+[6.9,9.7,12.5,15.3].map(v=>px(v,14.7,1.4,1.6,"#fff")).join("")
+  +px(0,11,3,6,p)+px(0,16.5,1,2.5,l)+px(2,16.5,1,2.5,l)+px(21,11,3,6,p)+px(21,16.5,1,2.5,l)+px(23,16.5,1,2.5,l)+px(4,18,4,5,p)+px(10,18.5,4,4.5,d)+px(16,18,4,5,p)+[4,5.5,7,16,17.5,19].map(v=>px(v,22.5,1,1.5,l)).join("")})(),
+ "암흑 드래곤":(()=>{let p="#6d4aa8",l="#b79be6",d="#3d2769",w="#8a63d2",h="#e8dcc0",x="#160c26";return px(12,1,2.5,11,d)+px(14,0,3,10,w)+px(17,2,3,8,w)+px(20,4,3,6,w)+px(16.4,2,.8,8,d)+px(19.4,4,.8,6,d)+px(22.5,3,1.5,2,d)+px(19,16,4,3,p)+px(21.5,12,2.2,5,p)+px(20.6,10.8,3.4,1.8,l)
+  +px(8,1,1.6,3.4,h)+px(10,2,1.6,3,h)+px(2,4,9,5.5,p)+px(0,6,4,3.2,p)+px(0,6,1,1,x)+px(4.2,5.2,2.4,1.9,"#ff4a5e")+px(4.9,5.2,.8,1.9,x)+px(3.8,4.3,3.2,.9,d)+px(1,9.2,8,.9,x)+px(1.6,9.2,.9,1.4,"#fff")+px(3.8,9.2,.9,1.4,"#fff")+px(2,10.1,7,1.6,d)
+  +px(7,8,5,7,p)+px(8,12,12,8,p)+px(7,11,3,8,l)+px(7,13,3,.7,w)+px(7,15.5,3,.7,w)+px(11,11.4,1.4,1.2,l)+px(14,11,1.4,1.4,l)+px(17,11.4,1.4,1.2,l)+px(8,18,4,5,p)+px(15,18,4.5,5,p)+px(9,19,2,2,w)+px(16.5,19,2,2,w)+[7.4,9,10.6,14.4,16,17.6].map(v=>px(v,22.6,1.1,1.4,h)).join("")})()
+};
+const wallArt=()=>svg("0 0 12 22",[0,3,6,9].map((x,i)=>px(x,i%2?2:1,3,i%2?20:21,"#8a5a2f")+px(x+2,i%2?2:1,1,i%2?20:21,"#5a3719")+px(x+.5,i%2?1:0,2,1,"#b27a45")).join("")+px(0,7,12,1.5,"#5a3719")+px(0,15,12,1.5,"#5a3719")+px(1,4,2,2,"#6fc04c")+px(8,11,3,2,"#6fc04c")+px(4,18,2,2,"#a4e37c"));
+const orbArt=([a,b])=>svg("0 0 10 10",px(3,0,4,10,b)+px(0,3,10,4,b)+px(1,1,8,8,b)+px(3,2,4,6,a)+px(2,3,6,4,a));
+const burstArt=([a,b])=>svg("0 0 12 12",px(5,0,2,12,b)+px(0,5,12,2,b)+px(2,2,2,2,b)+px(8,2,2,2,b)+px(2,8,2,2,b)+px(8,8,2,2,b)+px(4,4,4,4,a));
+const breathArt=([a,b])=>svg("0 0 20 10",px(18,4,2,2,a)+px(14,3,4,4,b)+px(9,2,5,6,b)+px(4,1,5,8,b)+px(0,0,4,10,b)+px(13,4,5,2,a)+px(7,3,6,4,a)+px(1,3,6,4,a)+px(2,1,2,1,a)+px(6,8,2,1,a)).replace("<svg",'<svg preserveAspectRatio="none"');
+const svg=(box,body)=>`<svg viewBox="${box}" shape-rendering="crispEdges" aria-hidden="true">${body}</svg>`;
+function heroSvg(w,a){
+ let skin="#f2c79b",cape=a&&a.fx==="cape"?px(3,11,5,13,"#d6362f")+px(3,22,5,2,"#8f1f1c"):"";
+ return svg("0 -2 25 28",cape+px(7,1,10,10,skin)+px(7,0,10,3,"#6b4226")+px(7,3,2,4,"#6b4226")+px(12,6,1.5,2,"#26324a")+px(15,6,1.5,2,"#26324a")+px(13,9,3,.8,"#c4825c")
+  +px(8,11,8,8,"#6f8fc4")+px(5,11,3,6,"#6f8fc4")+px(16,11,3,6,"#6f8fc4")+px(8,19,3.5,5,"#4a4f63")+px(12.5,19,3.5,5,"#4a4f63")+px(8,24,3.5,2,"#3a2a1c")+px(12.5,24,3.5,2,"#3a2a1c")
+  +armorArt(a)+(w&&w.type!=="knuckle"?weaponArt(w):"")+px(5,17,3,2,skin)+px(16.5,17,3,2,skin)+(w&&w.type==="knuckle"?weaponArt(w):""));
+}
+function itemSvg(it){return svg(it.slot==="armor"?"3 -2 18 28":it.type==="bow"?"11 2 14 23":it.type==="knuckle"?"2 13 21 9":"14 -1 11 23",it.slot==="armor"?armorArt(it):weaponArt(it))}
+
+// ---------- 화면 ----------
+// 폰에서 아래쪽 상점/장비를 보고 있어 전투 로그가 안 보일 때, 버튼 바로 위에 안내를 띄운다.
+function toast(t){if(!phone.matches)return;let r=$("log").getBoundingClientRect();if(!potionsOpen&&!skillsOpen&&r.bottom>0&&r.top<$("actionBar").getBoundingClientRect().top)return;let e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toastTimer);toastTimer=setTimeout(()=>e.classList.remove("show"),2200)}
+// 연타 시 iOS가 두 번째 탭을 "화면 확대"로 처리하지 않게 막고, 버튼 누름은 직접 전달한다.
+function guardDoubleTap(){
+ let last=0,x=0,y=0,single=false;
+ document.addEventListener("touchstart",e=>{single=e.touches.length===1;if(single){x=e.touches[0].clientX;y=e.touches[0].clientY}},{passive:true});
+ document.addEventListener("touchend",e=>{
+  if(e.target.closest("textarea")){last=0;return}
+  let t=e.changedTouches[0];
+  if(!single||e.touches.length||Math.abs(t.clientX-x)>10||Math.abs(t.clientY-y)>10){last=0;return}
+  let now=Date.now(),quick=now-last<400;last=now;
+  if(!quick||!e.cancelable)return;
+  e.preventDefault();
+  let b=e.target.closest("button");if(b&&!b.disabled)b.click();
+ },{passive:false});
+}
+// 던전에서는 스크롤을 잠근다. 화면이 작아 전투 장면이 버튼에 가려지면 잠그지 않는다.
+function fitDungeon(){document.body.classList.toggle("lock",s.dungeon&&phone.matches&&$("scene").getBoundingClientRect().bottom+window.pageYOffset<=$("actionBar").getBoundingClientRect().top)}
+function guardScroll(){document.addEventListener("touchmove",e=>{if(e.touches.length===1&&e.cancelable&&document.body.classList.contains("lock")&&!e.target.closest(".log,.sheet"))e.preventDefault()},{passive:false})}
+function showScene(){let notch=parseFloat(getComputedStyle(document.body,"::before").height)||0;if(phone.matches&&$("scene").getBoundingClientRect().top<notch)window.scrollTo(0,0)}
+function log(t){$("log").innerHTML=t+"<br>"+$("log").innerHTML;toast(t)}
+function setWarn(t){$("warning").textContent=t;toast(t)}
+function floatText(id,t,cls,dx){let e=document.createElement("div");e.className="float "+(cls||"");e.textContent=t;if(dx)e.style.marginLeft=dx+"px";e.setAttribute("aria-hidden","true");$(id).parentNode.appendChild(e);setTimeout(()=>e.remove(),1000)}
+function animate(id,cls,ms){let e=$(id),t=e._fx||(e._fx={});clearTimeout(t[cls]);e.classList.remove(cls);void e.offsetWidth;e.classList.add(cls);t[cls]=setTimeout(()=>e.classList.remove(cls),ms||500)}
+// 전투 장면(#battle) 안에서 캐릭터의 위치. x, y는 가운데.
+function spot(id){let o=$("battle").getBoundingClientRect(),n=$(id),r=(n.firstElementChild||n).getBoundingClientRect();return{x:r.left+r.width/2-o.left,y:r.top+r.height/2-o.top,w:r.width}}
+function addFx(cls,art,x,y,ms){let e=document.createElement("div");e.className="mfx "+cls;e.setAttribute("aria-hidden","true");e.innerHTML=art;e.style.left=x+"px";e.style.top=y+"px";$("battle").appendChild(e);setTimeout(()=>e.remove(),ms);return e}
+function burst(id,color){let p=spot(id);addFx("burst",burstArt(FXC[color]),p.x,p.y,320)}
+function clearFx(){
+ [].slice.call(document.querySelectorAll(".mfx")).forEach(e=>e.remove());
+ Object.keys(MOTION).forEach(k=>$("monster").classList.remove(MOTION[k][0]));$("battle").classList.remove("shake");
+}
+// 공격 유형에 맞는 몬스터 모션. 시작하고 MOTION[유형][1] ms 뒤에 용사에게 닿는다.
+function playMotion(e){
+ let p=e.pattern,h=spot("hero"),m=spot("monster"),[cls,ms]=MOTION[p[4]];
+ $("monster").style.setProperty("--dx",(h.x+h.w*(p[4]==="swing"?1.5:.8)-m.x)+"px");
+ animate("monster",cls,ms/.6);
+ if(p[4]==="magic"){let o=addFx("orb",orbArt(FXC[p[5]]),m.x-m.w*.4,m.y,ms);o.style.setProperty("--dx",(h.x-m.x+m.w*.4)+"px")}
+ if(p[4]==="breath"){let o=addFx("breath",breathArt(FXC[p[5]]),h.x,m.y,ms/.6);o.style.width=Math.max(20,m.x-m.w*.4-h.x)+"px"}
+}
+function setGauge(id,v){let g=Math.min(100,v);$(id+"Bar").style.width=g+"%";$(id+"Text").textContent=`행동 게이지 ${g} / 100`}
+const signed=v=>(v>0?"+":"")+v;
+function statText(it){return[["atk","공격력"],["def","방어력"],["agi","민첩"],["hp","체력"]].filter(([k])=>it[k]).map(([k,n])=>`<span class="${it[k]<0?"minus":"plus"}">${n} ${signed(it[k])}</span>`).join(" ")||"능력치 보정 없음"}
+const fxText=(o,from)=>Object.keys(o).map(k=>`<span>${from[k].icon}${o[k]}</span>`).join(" ");
+function equipButton(id){let on=s[ITEMS[id].slot]===id;return on?`<button class="good" onclick="unequip('${ITEMS[id].slot}')">해제</button>`:`<button onclick="equip('${id}')">장착</button>`}
+function itemRow(id,extra,btn){let it=ITEMS[id];return `<div class="item"><i class="ico">${itemSvg(it)}</i><div class="grow">${it.name}${it.slot==="armor"?` <span class="cat">${CLASS_NAME[it.type]}</span>`:""}${s[it.slot]===id?" <b class=\"on\">장착 중</b>":""}<small>${statText(it)}</small>${extra?`<small>${extra}</small>`:""}</div>${btn}</div>`}
+function render(){
+ let hpMax=maxhp();s.hp=Math.min(s.hp,hpMax);
+ $("level").textContent=s.level;$("hp").textContent=`${Math.max(0,s.hp)} / ${hpMax}`;$("hpbar").style.width=Math.max(0,s.hp/hpMax*100)+"%";
+ $("atk").textContent=atk();$("def").textContent=def();$("agi").textContent=agi();$("gold").textContent=s.gold+" G";$("ore").textContent=s.ore+"개";
+ $("xptext").textContent=`${s.xp} / ${s.level*50} EXP`;$("xpbar").style.width=s.xp/(s.level*50)*100+"%";
+ $("location").textContent=s.dungeon?zones[s.zone].icon+" "+zones[s.zone].name+" 던전":"🏘️ 초보자 마을";$("scene").className="scene "+zones[s.zone].cls;$("zoneTitle").textContent=zones[s.zone].icon+" "+zones[s.zone].name+" · "+s.floor+"층";
+ // 전투 장면
+ let look=(s.weapon||"-")+"|"+(s.armor||"-");
+ if($("hero").dataset.look!==look){$("hero").dataset.look=look;$("hero").innerHTML=heroSvg(ITEMS[s.weapon],ITEMS[s.armor])}
+ setGauge("gauge",s.gauge);$("heroFx").innerHTML=fxText(s.ail,AILMENTS)+" "+fxText(s.buffs,POTIONS);
+ let e=s.enemy;$("enemyInfo").style.visibility=e?"visible":"hidden";
+ let mlook=e?e.name+(e.wall?"|wall":""):"-";
+ if($("monster").dataset.look!==mlook){$("monster").dataset.look=mlook;$("monster").innerHTML=`<span class="body">${!e?"❔":BOSS_ART[e.name]?svg("0 0 24 24",BOSS_ART[e.name]).replace("<svg",'<svg class="boss"'):svg("0 0 24 24",MONSTER_ART[e.name]||"").replace("<svg",'<svg class="mon"')}${e&&MWEAPON[e.name]?`<i class="mw">${monsterWeapon(MWEAPON[e.name])}</i>`:""}${e&&e.wall?`<i class="wall">${wallArt()}</i>`:""}</span>`}
+ $("monster").classList.toggle("charge",!!(e&&e.telegraph));$("monster").classList.toggle("rage",!!(e&&e.phase===2));
+ if(e){$("enemyName").textContent=e.name;$("enemyHp").textContent=`${e.boss?(e.phase===2?"🔥 2페이즈":"👑 1페이즈")+" · ":"몬스터 "}HP ${Math.max(0,e.hp)} / ${e.max}`;setGauge("egauge",e.gauge);$("enemyStats").textContent=`공격 ${eatk()} · 방어 ${edef()} · 민첩 ${eagi()}`;$("enemyFx").innerHTML=(e.wall?"<span>🪵1</span> ":"")+fxText(e.debuffs,POTIONS)}
+ else{$("enemyName").textContent="대기 중";$("enemyHp").textContent="몬스터 없음";$("enemyFx").textContent=""}
+ // 버튼
+ $("attackBtn").textContent=s.extra>0?"⚡ 추가 공격":"⚔️ 공격";$("attackBtn").disabled=!s.dungeon||s.busy||s.dead;$("dodgeBtn").disabled=!e||!e.telegraph||e.dodged||s.dead||s.ail.stun>0;$("reviveBtn").hidden=!s.dead;$("actionBar").classList.toggle("dead",s.dead);
+ $("actionBar").classList.toggle("rest",s.rest);document.body.classList.toggle("fight",s.dungeon);
+ $("enterBtn").textContent=s.rest?`⚔️ ${s.floor}층 도전`:"🚪 던전 입장";
+ $("townBtn").disabled=s.dungeon&&!s.rest;$("townBtn").textContent=s.dungeon&&!s.rest?`🔒 ${exitFloor()}층 탈출`:"🏘️ 마을 귀환";
+ // 특수 기술
+ let wt=weaponType(),known=Object.keys(SKILLS).filter(k=>SKILLS[k].type===wt&&s.skills[k]);
+ $("skillBtn").textContent=canParry()?"🛡️ 패링":"✨ 기술";$("skillBtn").classList.toggle("primary",canParry());
+ $("skillSheet").hidden=!skillsOpen;
+ $("skillSheet").innerHTML=known.map(k=>{let q=SKILLS[k],wait=s.cd[k];return `<button onclick="attack('${k}')" ${k==="parry"||wait||$("attackBtn").disabled?"disabled":""}>${q.icon} ${q.name} Lv.${s.skills[k]}<small>${wait?`${wait}턴 뒤 사용 가능`:k==="parry"?"공격 예고 때 기술 버튼이 패링으로 바뀐다":q.desc}</small></button>`}).join("")||`<p>${wt?`배운 ${MASTERY[wt][1]} 기술이 없어. 숙련도를 쌓고 학교에서 배우자!`:"맨손으로는 기술을 쓸 수 없어. 무기를 장착하자!"}</p>`;
+ // 학교
+ $("school").innerHTML=Object.keys(MASTERY).map(t=>{
+  let ids=Object.keys(SKILLS).filter(k=>SKILLS[k].type===t),n=s.prof[t],next=ids.find(k=>SKILLS[k].need>n);
+  return `<div class="quest"><b>${MASTERY[t][0]} ${MASTERY[t][1]}</b> 숙련도 ${n} / ${MAX_PROF}<div class="bar xp"><i style="width:${n/MAX_PROF*100}%"></i></div><small>${next?`다음 해금까지 ${SKILLS[next].need-n}`:"모든 기술 해금"} · 기술 치명타 ${Math.round(critRate(t)*100)}%, 피해 ${Math.round(critDamage(t)*100)}%</small></div>`
+  +ids.map(k=>{let q=SKILLS[k],lv=s.skills[k]||0,open=n>=q.need;return `<div class="item"><div class="grow">${open?q.icon:"🔒"} ${q.name}${lv?` <b class="on">Lv.${lv}</b>`:""}<small>${q.desc} · 대기 ${q.cd}턴</small><small>${lv>=MAX_SKILL?"최고 레벨":open?`수련 비용 ${trainCost(k)}G${lv?" · 피해 +10%":""}`:`숙련도 ${q.need} 필요 · 배우는 비용 ${q.cost}G`}</small></div><button onclick="train('${k}')" ${!open||lv>=MAX_SKILL?"disabled":""}>${lv>=MAX_SKILL?"완료":!open?"잠김":lv?"단련":"배우기"}</button></div>`}).join("");
+ }).join("");
+ // 물약 고르기
+ let have=Object.keys(POTIONS).filter(k=>s.potions[k]>0);
+ $("potionSheet").hidden=!potionsOpen;
+ $("potionSheet").innerHTML=have.map(k=>`<button onclick="drink('${k}')">${POTIONS[k].icon} ${POTIONS[k].name} ×${s.potions[k]}<small>${POTIONS[k].desc}</small></button>`).join("")||"<p>가진 물약이 없어. 상점에서 살 수 있어!</p>";
+ // 능력치 성장
+ $("pointsLeft").textContent=s.points;
+ $("growth").innerHTML=Object.keys(STATS).map(k=>`<div class="item"><div class="grow">${STATS[k][0]} ${baseStat(k)+bonusStat(k)}<small>성장 ${baseStat(k)} · 장비 등 ${signed(bonusStat(k))}</small></div><button onclick="addStat('${k}')" ${s.points?"":"disabled"} aria-label="${STATS[k][0]} 올리기">+${STATS[k][2]}</button></div>`).join("");
+ // 인벤토리
+ $("inventory").innerHTML=Object.keys(ITEMS).filter(id=>s.items[id]>0).map(id=>itemRow(id,s.items[id]>1?`보유 ${s.items[id]}개`:"",equipButton(id))).join("")
+  +`<div class="item"><div class="grow">🔨 무기 강화 +${s.upgrade}<small>손에 든 무기에 공격력 +${s.upgrade*3} (무기를 바꿔도 유지)</small></div></div>`;
+ // 상점
+ $("shopTabs").innerHTML=TABS.map(([k,n])=>`<button class="${k===shopTab?"active":""}" aria-pressed="${k===shopTab}" onclick="setTab('${k}')">${n}</button>`).join("");
+ $("shop").innerHTML=shopTab==="potion"
+  ?Object.keys(POTIONS).map(k=>{let p=POTIONS[k];return `<div class="item"><div class="grow">${p.icon} ${p.name}<small>[${p.kind}] ${p.desc}</small><small>${p.price}G · ${s.potions[k]||0}개 보유</small></div><button onclick="buyPotion('${k}')">구매</button></div>`}).join("")
+  :SHOP[shopTab].map(id=>itemRow(id,s.items[id]?"보유 중":ITEMS[id].price+"G",s.items[id]?equipButton(id):`<button onclick="buy('${id}')">구매</button>`)).join("");
+ $("pets").innerHTML=`<div class="item"><div>보유 펫: ${s.pets.map(p=>p.name).join(", ")||"없음"}<small>장착 중: ${s.pet||"없음"}</small></div></div>`+s.pets.map(p=>`<div class="item"><div>${p.icon} ${p.name}<small>공격력 +${p.atk}</small></div><button onclick="equipPet('${p.name}')">장착</button></div>`).join("");
+ $("quests").innerHTML=quests.map((q,i)=>{let n=s.counts[q.key]||0;return `<div class="quest"><b>${q.name}</b><br>${q.desc}<br><small>진행도 ${Math.min(n,q.need)} / ${q.need}</small> ${s.claimed.includes(i)?"<b> · 완료</b>":n>=q.need?`<button onclick="claim(${i})">보상 받기</button>`:""}</div>`}).join("");
+ $("record").innerHTML=`처치한 몬스터: ${s.kills}마리<br>보스 처치: ${s.bossKills}마리<br>펫 알: ${s.eggs}개`;
+ fitDungeon();
+}
+
+// ---------- 던전 / 전투 ----------
+// 층이 오를 때마다 1층을 기준으로 능력치와 보상이 일정하게 늘어난다.
+function floorStats(d,floor){let n=floor-1;return{gold:Math.round(d[4]*(1+.05*n)),xp:Math.round((floor%5===0?45:18)*(1+.05*n)),hp:Math.round(d[2]*(1+.05*n)+5*n),damage:Math.round(d[3]*(1+.04*n)),def:Math.round(d[5]*(1+.03*n)+n),agi:Math.round(d[6]*(1+.02*n))}}
+function spawn(){if(!s.dungeon||s.dead)return;let z=zones[s.zone],boss=s.floor%5===0,d=boss?z.boss:z.m[Math.floor(Math.random()*z.m.length)],f=floorStats(d,s.floor);s.enemy={name:d[0],icon:d[1],hp:f.hp,max:f.hp,damage:f.damage,gold:f.gold,xp:f.xp,def:f.def,agi:f.agi,gauge:0,extra:0,debuffs:{},fresh:{},boss,phase:1,telegraph:false};render();setWarn(boss?"⚠️ 보스가 나타났다!":"몬스터가 나타났다!")}
+// 던전에서는 5층 단위 보스를 처치한 뒤(s.rest)에만 나갈 수 있다.
+function exitFloor(){return Math.ceil(s.floor/5)*5}
+function enterDungeon(){
+ if(s.dead||(s.dungeon&&!s.rest))return;
+ let next=s.rest;s.dungeon=true;s.rest=false;potionsOpen=skillsOpen=false;spawn();window.scrollTo(0,0);save();
+ log(next?`${s.floor}층에 도전한다! 다음 탈출은 ${exitFloor()}층 보스 처치 후!`:`던전에 입장했다! ${exitFloor()}층 보스를 처치하면 나갈 수 있어. 움직이는 막대를 가운데 초록 칸에 맞춰 회피! 금색이면 완벽 회피!`);
+}
+function leaveBattle(){token++;stopPattern();skillsOpen=false;s.rest=false;s.cd={};s.dungeon=false;s.enemy=null;s.busy=false;s.buffs={};s.ail={};s.stunGuard=0;resetGauge()}
+function returnTown(){if(s.dungeon&&!s.rest){log(`🔒 ${exitFloor()}층 보스를 처치해야 나갈 수 있어!`);return}leaveBattle();setWarn("마을에서 장비와 퀘스트를 준비하자.");render();save()}
+function changeZone(i){if(s.dungeon){log("🔒 던전 안에서는 다른 지역으로 갈 수 없어!");return}if(s.level<zones[i].level){log(`이 지역은 레벨 ${zones[i].level}부터 입장할 수 있어!`);return}leaveBattle();s.zone=i;s.floor=1;setWarn(zones[i].name+" 지역을 선택했다. 던전에 입장해봐!");render();save()}
+// id가 없으면 일반 공격, 있으면 특수 기술. 턴과 행동 게이지 규칙은 같다.
+function attack(id){
+ if(!s.enemy||s.busy||s.dead||!s.dungeon||s.ail.stun)return;
+ let k=SKILLS[id];
+ if(k){if(id==="parry"||k.type!==weaponType()||!s.skills[id]||s.cd[id])return;s.cd[id]=k.cd}
+ showScene();s.busy=true;potionsOpen=skillsOpen=false;
+ if(s.extra>0)s.extra--;else{s.gauge+=agi();s.extra=Math.floor(s.gauge/100);s.gauge%=100}
+ if(k)setWarn(`${k.icon} ${k.name}!`);
+ swingAt({k,id,w:ITEMS[s.weapon]},0);
+}
+// 공격 a={k:기술, id, w:무기}의 i번째 타격 동작
+function swingAt(a,i){
+ let act=a.k?a.k.act:a.w&&a.w.type==="bow"?"shoot":"attack";
+ $("hero").style.setProperty("--dx",(spot("monster").x-spot("hero").x-30)+"px");
+ animate("hero",act);
+ if(act==="shoot")shootArrow(a.w);
+ if(REACH[act]){render();let t=token;setTimeout(()=>{if(t===token&&s.enemy&&!s.dead)strike(a,i)},REACH[act])}
+ else strike(a,i);
+}
+// 화살을 용사에서 몬스터까지 날린다. 피해는 화살이 닿을 때 strike()가 적용한다.
+function shootArrow(w){
+ let box=$("scene").querySelector(".battle"),o=box.getBoundingClientRect(),a=$("hero").getBoundingClientRect(),b=$("monster").getBoundingClientRect(),e=document.createElement("div");
+ e.className="arrow";e.setAttribute("aria-hidden","true");
+ e.innerHTML=svg("0 0 20 6",px(2,2.5,14,1,"#e8d3a4")+px(15,1.5,2,3,w.c)+px(17,2,2,2,w.c)+px(0,1,3,1,"#f4f7ff")+px(0,4,3,1,"#f4f7ff"));
+ let x=a.left+a.width/2-o.left;
+ e.style.left=x+"px";e.style.top=(a.top+a.height*.5-o.top)+"px";e.style.setProperty("--dx",(b.left+b.width/2-o.left-x)+"px");e.style.animationDuration=ARROW_MS+"ms";
+ box.appendChild(e);setTimeout(()=>e.remove(),ARROW_MS);
+}
+// 몬스터에게 피해를 준다. k가 있으면 특수 기술이라 배율, 기술 레벨, 치명타가 붙는다.
+function hitEnemy(k,id,i){
+ let e=s.enemy,raw=atk()+Math.floor(Math.random()*5),d=edef(),crit=false;
+ if(k){
+  crit=Math.random()<critRate(k.type);
+  raw*=k.hits[i]*(1+.1*(s.skills[id]-1))*(crit?critDamage(k.type):1);
+  if(k.pierce)d=Math.floor(d*(1-k.pierce));
+  burst("monster",k.pierce?"dark":k.drain?"ice":"hit");
+ }
+ let damage=reduce(raw,d);
+ if(e.wall){damage=Math.max(1,Math.floor(damage*WALL_DAMAGE));log("🪵 나무벽이 피해를 절반으로 줄였다!")}
+ e.hp-=damage;floatText("monster","-"+damage,crit?"crit":"",i*22);log(`${k?k.icon+" "+k.name+(crit?" 치명타":"")+"!":"⚔️"} ${e.name}에게 ${damage} 피해!`);
+ if(k&&k.drain&&e.hp>0){e.gauge=Math.max(0,e.gauge-k.drain);log(`${e.name}의 행동 게이지가 줄었다!`)}
+ checkPhase();
+}
+// 보스는 체력이 절반 이하가 되면 한 번만 2페이즈로 바뀌고, 다음 공격으로 전용 기술을 쓴다.
+function checkPhase(){
+ let e=s.enemy;if(!e.boss||e.phase===2||e.hp<=0||e.hp>e.max/2)return;
+ e.phase=2;e.special=true;animate("battle","shake");burst("monster","fire");floatText("monster","2페이즈!","hurt",-20);log(`🔥 ${e.name}이(가) 분노했다! 2페이즈 돌입!`);
+}
+function strike(a,i){
+ if(i===0)gainProf(a.w&&a.w.type);
+ hitEnemy(a.k,a.id,i);
+ if(s.enemy.hp<=0){win();return}
+ render();let t=token;
+ if(a.k&&i+1<a.k.hits.length){setTimeout(()=>{if(t===token&&s.enemy&&!s.dead)swingAt(a,i+1)},180);return}
+ setTimeout(()=>{if(t!==token||!s.enemy||s.dead)return;if(s.extra>0){s.busy=false;setWarn(`⚡ 추가 공격 기회 ${s.extra}번! 몬스터보다 먼저 움직인다!`);render()}else monsterTurn(true)},450);
+}
+function rollAilment(e){
+ if(Math.random()>=(e.boss?.35:.25))return null;
+ let k=e.boss?Object.keys(AILMENTS)[Math.floor(Math.random()*3)]:INFLICTS[e.name];
+ return k==="stun"&&(s.ail.stun||s.stunGuard>0)?null:k; // 연속 기절 방지
+}
+function inflict(k){s.ail[k]=AILMENTS[k].turns;s.enemy.fresh[k]=true;log(`${AILMENTS[k].icon} ${AILMENTS[k].name} 상태에 걸렸다! (${AILMENTS[k].turns}턴)`)}
+// first=true: 몬스터 턴의 첫 공격(게이지가 찬다). false: 게이지로 얻은 연속 공격.
+function monsterTurn(first){
+ if(!s.enemy||s.dead)return;
+ let e=s.enemy;token++;
+ if(first){e.gauge+=eagi();e.extra=Math.floor(e.gauge/100);e.gauge%=100;e.fresh={};e.wall=false;if(castWall(e))return}
+ let p=pickMove(e);
+ e.telegraph=true;e.dodged=false;e.grade=null;e.pattern=p;e.inflict=rollAilment(e);skillsOpen=false;
+ let ail=AILMENTS[e.inflict],what=p[0]+(ail?` (${ail.icon} ${ail.name} 공격)`:"");
+ setWarn(s.ail.stun?`💫 기절해서 움직일 수 없다! ${what}`:first?`⚠️ ${e.name}의 ${what}!`:`⚡ 연속 공격! ${what}, 또 회피해!`);render();armPattern();
+}
+// 숲의 정령은 가끔 공격 대신 나무벽을 세운다. 벽은 다음 몬스터 턴이 시작되면 사라진다.
+function castWall(e){
+ if(e.wallWait){e.wallWait=false;return false}
+ if(e.name!=="숲의 정령"||e.special||s.ail.stun||Math.random()>=WALL_RATE)return false;
+ e.wall=e.wallWait=true;animate("monster","m-cast",700);log("🪵 숲의 정령이 나무벽을 세웠다! 1턴 동안 주는 피해가 절반이 된다.");setWarn("🪵 나무벽! 이번 턴에 주는 피해 50%");render();
+ let t=token;setTimeout(()=>{if(t!==token||!s.enemy||s.dead)return;if(e.extra>0){e.extra--;monsterTurn(false)}else{endTurn();if(!s.busy&&s.enemy)setWarn("🪵 나무벽! 이번 턴에 주는 피해 50%")}},900);
+ return true;
+}
+// 보스의 마지막 공격은 2페이즈 전용. 2페이즈가 되면 가장 먼저 쓴다.
+function pickMove(e){
+ let m=MOVES[e.name];
+ if(e.special){e.special=false;return m[m.length-1]}
+ return m[Math.floor(Math.random()*(e.boss&&e.phase===1?m.length-1:m.length))];
+}
+function timeLeft(){return s.enemy.hitAt-performance.now()}
+function timingOf(e){return TIMING[e.name]}
+// 화면에 보이는 선택 막대의 위치. 0=왼쪽 끝, 0.5=가운데, 1=오른쪽 끝
+function needlePos(){return barPos()}
+function barPos(){let a=$("timing").getBoundingClientRect();return($("timingBar").getBoundingClientRect().right-2-a.left)/a.width}
+// 판정한 자리에 막대를 바로 멈춰, 보이는 위치와 판정이 어긋나지 않게 한다.
+function judge(){let [,ok,best]=timingOf(s.enemy),pos=needlePos(),d=Math.abs(pos-.5)*200,n=$("timingBar"),w=$("timing").clientWidth;n.style.animation="none";n.style.transform=`translateX(${pos*w+2-w}px)`;return d<=best?"perfect":d<=ok?"good":"graze"}
+// 예약된 공격과 화면에 남은 전투 효과를 모두 치운다.
+function stopPattern(){armId++;clearTimeout(patternTimer);clearTimeout(motionTimer);$("timing").classList.remove("on");clearFx()}
+// 화면이 보일 때만 공격을 예약한다. 숨겨진 동안은 멈췄다가 돌아오면 예고 시간을 처음부터 다시 준다.
+function armPattern(){
+ stopPattern();if(document.hidden)return;
+ // 막대가 가운데를 두 번은 지나도록, 필요하면 예고 시간을 늘린다.
+ let seq=token,e=s.enemy,[sweep,ok,best]=timingOf(e),ms=Math.max(e.pattern[2],sweep*1.5+150),bar=$("timing"),needle=$("timingBar");
+ e.ms=ms;e.hitAt=performance.now()+ms;
+ [["timingOk",ok],["timingBest",best]].forEach(([id,w])=>{$(id).style.width=w+"%";$(id).style.left=(100-w)/2+"%"});
+ needle.style.animation="none";needle.style.transform="";void needle.offsetWidth;needle.style.animation="";needle.style.animationDuration=sweep+"ms";
+ bar.classList.add("on");
+ // 화면이 잠깐 멈춰도 막대와 공격 시간이 어긋나지 않게, 막대가 실제로 움직인 것을 본 뒤 그 위치에 맞춰 시간을 잰다.
+ let arm=armId,t0=performance.now();
+ let start=()=>{
+  if(arm!==armId||seq!==token||s.enemy!==e)return;
+  let pos=barPos();
+  if(pos<=.01&&!e.dodged&&performance.now()-t0<600){requestAnimationFrame(start);return}
+  let left=ms-(e.dodged?0:Math.min(pos,.5)*sweep);
+  e.hitAt=performance.now()+left;
+  motionTimer=setTimeout(()=>{if(seq===token&&s.enemy&&!s.dead)playMotion(s.enemy)},left-MOTION[e.pattern[4]][1]);
+  patternTimer=setTimeout(()=>resolvePattern(seq),left);
+ };
+ requestAnimationFrame(start);
+}
+function resolvePattern(seq){
+ if(seq!==token||!s.enemy||s.dead)return;
+ let e=s.enemy,p=e.pattern,g=e.grade;e.telegraph=false;e.dodged=false;e.grade=null;$("timing").classList.remove("on");
+ if(p[4]==="slam")animate("battle","shake");
+ if(g==="parry"){
+  clearFx();floatText("hero","패링!","best");animate("hero","parry");log("🛡️ 패링 성공! 공격을 받아 쳤다!");
+  gainProf("sword");hitEnemy(SKILLS.parry,"parry",0);
+  if(e.hp<=0){win();return}
+ }else if(g==="perfect"){s.gauge+=PERFECT_GAUGE;floatText("hero","완벽 회피!","best");log(`🌟 완벽 회피! 행동 게이지 +${PERFECT_GAUGE}`)}
+ else if(g==="good"){floatText("hero","회피!","miss");log("💨 회피 성공!")}
+ else{
+  let graze=g==="graze",dmg=reduce(eatk()*p[3]*(graze?.5:1),def());s.hp-=dmg;burst("hero",p[5]);
+  floatText("hero",(graze?"스침 -":"-")+dmg,graze?"hurt miss":"hurt");if(!graze)animate("hero","hit");
+  log(`${p[1]} ${p[0]}! ${graze?"스쳐서 ":"용사가 "}${dmg} 피해를 입었다.`);if(e.inflict&&!graze&&s.hp>0)inflict(e.inflict);
+ }
+ if(s.hp<=0){die();return}
+ if(e.extra>0){e.extra--;render();let t=token;setTimeout(()=>{if(t===token)monsterTurn(false)},350);return}
+ endTurn();
+}
+// 몬스터 턴이 끝나면 효과의 남은 턴을 줄인다. 이번 턴에 막 걸린 상태 이상은 다음 턴부터 센다.
+function endTurn(){
+ tickEffects();
+ if(s.stunGuard>0)s.stunGuard--;
+ Object.keys(s.ail).forEach(k=>{
+  if(s.enemy.fresh[k])return;
+  if(k==="poison"){let d=Math.max(1,Math.floor(maxhp()*.05));s.hp-=d;floatText("hero","☠️-"+d,"poison");log(`☠️ 독으로 ${d} 피해를 입었다.`)}
+  if(--s.ail[k]<=0){delete s.ail[k];if(k==="stun")s.stunGuard=3;log(`${AILMENTS[k].name} 상태에서 벗어났다!`)}
+ });
+ if(s.hp<=0){die();return}
+ if(s.ail.stun){setWarn(`💫 기절! ${s.ail.stun}턴 동안 움직일 수 없다!`);render();save();let t=token;setTimeout(()=>{if(t===token)monsterTurn(true)},900);return}
+ s.busy=false;setWarn("다시 공격할 수 있어!");render();save();
+}
+function dodge(){if(!s.enemy||!s.enemy.telegraph||s.enemy.dodged||s.dead||s.ail.stun)return;let e=s.enemy;e.grade=judge();e.dodged=true;animate("hero","dodge");setWarn(e.grade==="graze"?"💨 빗나갔다! 피해를 절반만 막는다.":"💨 회피 동작!");render()}
+// 패링: 회피 대신 쓴다. 금색 칸이 아니면 실패하고 공격을 그대로 맞는다.
+function parry(){
+ if(!canParry())return;
+ let e=s.enemy;e.dodged=true;e.grade=judge()==="perfect"?"parry":"miss";s.cd.parry=SKILLS.parry.cd;
+ setWarn(e.grade==="parry"?"🛡️ 패링!":"🛡️ 패링 실패! 금색 칸을 놓쳤다!");render();
+}
+function win(){
+ let e=s.enemy;token++;stopPattern();tickEffects();s.enemy=null;s.busy=false;resetGauge();
+ s.kills++;s.gold+=e.gold;s.counts[["forest","volcano","ice","dark"][s.zone]]++;if(e.boss){s.bossKills++;s.counts.boss++}
+ if(Math.random()<.38){s.ore++;s.counts.ore++;log("⛏️ 광석을 획득했다!")}
+ if(Math.random()<.12){s.potions.heal=(s.potions.heal||0)+1;log("🧪 회복 물약을 발견했다!")}
+ let r=Math.random();if(r<.012){addItem("dragon_sword");log("🌟 전설 아이템! 용의 전설검 획득!")}else if(r<.04){addItem("flame_sword");log("🔥 화염의 검 획득!")}else if(r<.08){addItem("hero_armor");log("🛡️ 용사의 갑옷 획득!")}
+ gainXp(e.xp);
+ log(`${e.boss?"👑 보스":"💀 몬스터"} 처치! ${e.gold}G와 경험치 ${e.xp} 획득.`);s.floor++;
+ if(e.boss){s.rest=true;render();setWarn(`👑 ${s.floor-1}층 돌파! 계속 도전할까, 마을로 돌아갈까?`);save();return}
+ render();setWarn("승리! 다음 몬스터가 다가온다.");save();
+ let t=token;setTimeout(()=>{if(t===token&&s.dungeon&&!s.dead&&!s.enemy)spawn()},700);
+}
+function die(){leaveBattle();s.dead=true;s.hp=0;potionsOpen=false;setWarn("💀 쓰러졌다! 부활 버튼을 눌러 마을로 돌아가자.");log("용사가 쓰러졌다. 일부 골드를 잃었다.");s.gold=Math.floor(s.gold*.9);render();save()}
+function revive(){s.dead=false;s.hp=maxhp();s.dungeon=false;s.enemy=null;s.busy=false;setWarn("✨ 부활했다! 마을로 돌아왔다.");log("루카스: 다시 도전할 수 있어!");render();save()}
+
+// ---------- 물약 ----------
+function togglePotions(){potionsOpen=!potionsOpen;skillsOpen=false;render()}
+function drink(k){
+ let p=POTIONS[k];
+ if(s.dead||!(s.potions[k]>0))return;
+ if(p.heal){if(s.hp>=maxhp()){log("체력이 이미 가득 차 있어!");return}let h=Math.min(p.heal,maxhp()-s.hp);s.hp+=h;log(`${p.icon} 체력 ${h} 회복!`)}
+ else if(p.buff){if(!s.dungeon){log("버프 물약은 던전에서 쓸 수 있어!");return}s.buffs[k]=EFFECT_TURNS;log(`${p.icon} ${p.name}! ${p.desc}`)}
+ else{if(!s.enemy){log("디버프 물약은 몬스터가 있을 때 쓸 수 있어!");return}s.enemy.debuffs[k]=EFFECT_TURNS;log(`${p.icon} ${p.name}! ${p.desc}`)}
+ s.potions[k]--;potionsOpen=false;render();save();
+}
+
+// ---------- 상점 / 장비 ----------
+function setTab(k){shopTab=k;render()}
+function addItem(id){s.items[id]=(s.items[id]||0)+1}
+function pay(price){if(s.gold<price){log(`골드가 부족해! ${price-s.gold}G 더 필요해.`);return false}s.gold-=price;return true}
+function buy(id){let it=ITEMS[id];if(!it||!it.price||s.items[id]||!pay(it.price))return;addItem(id);log(`🏪 ${it.name} 구매! 장착 버튼으로 착용할 수 있어.`);render();save()}
+function buyPotion(k){if(!pay(POTIONS[k].price))return;s.potions[k]=(s.potions[k]||0)+1;log(`🏪 ${POTIONS[k].name} 구매! ${s.potions[k]}개 보유`);render();save()}
+function equip(id){let it=ITEMS[id];if(!(s.items[id]>0)){log(it.name+"을(를) 아직 얻지 못했어!");return}s[it.slot]=id;log(`${it.slot==="weapon"?"⚔️":"🛡️"} ${it.name} 장착!`);render();save()}
+function unequip(slot){let it=ITEMS[s[slot]];if(!it)return;s[slot]=null;log(it.name+" 해제!");render();save()}
+function craft(){if(s.items.steel_sword){log("강철 검은 이미 가지고 있어!");return}if(s.ore<3||s.gold<100){log("제작 재료가 부족해!");return}s.ore-=3;s.gold-=100;addItem("steel_sword");s.weapon="steel_sword";log("🔨 강철 검 제작 성공! 바로 장착했다.");render();save()}
+function upgrade(){let cost=100+s.upgrade*100;if(s.ore<1||s.gold<cost||s.upgrade>=10){log(s.upgrade>=10?"강화 최대 단계야!":"강화 재료가 부족해!");return}s.ore--;s.gold-=cost;s.upgrade++;log(`✨ 무기 강화 성공! +${s.upgrade}`);render();save()}
+// 펫: upTo는 부화 확률의 누적값
+const PETS=[{name:"슬라임",icon:"🟢",atk:3,upTo:.5},{name:"아기 늑대",icon:"🐺",atk:7,upTo:.75},{name:"불꽃 여우",icon:"🦊",atk:15,upTo:.9},{name:"얼음 드래곤",icon:"🐲",atk:25,upTo:.98},{name:"황금 드래곤",icon:"🐉",atk:50,upTo:1}];
+function buyEgg(){if(!pay(500))return;s.eggs++;let r=Math.random(),p=PETS.find(q=>r<q.upTo),pet={name:p.name,icon:p.icon,atk:p.atk};s.pets.push(pet);log(`🥚 펫 알 부화! ${pet.icon} ${pet.name} 획득! 공격력 +${pet.atk}`);render();save()}
+function equipPet(name){s.pet=name;log(name+" 펫을 장착했다!");render();save()}
+function claim(i){let q=quests[i];if((s.counts[q.key]||0)<q.need||s.claimed.includes(i))return;s.claimed.push(i);s.gold+=250;s.potions.heal=(s.potions.heal||0)+1;log(`📜 퀘스트 완료: ${q.name}! 보상 250G, 경험치 50, 물약 1개`);gainXp(50);render();save()}
+
+document.addEventListener("visibilitychange",()=>{if(document.hidden){stopPattern();save()}else if(s.enemy&&s.enemy.telegraph&&!s.dead)armPattern()});
+window.addEventListener("pagehide",save);
+window.addEventListener("resize",fitDungeon);
+guardDoubleTap();guardScroll();
+load();render();if(s.rest)setWarn(`👑 ${s.floor-1}층 돌파! 계속 도전할까, 마을로 돌아갈까?`);else if(s.dungeon&&!s.dead){spawn()}else setWarn("던전에 입장해 몬스터와 싸워라!");
+if(oldSave)log("🆕 새 버전이라 처음부터 시작해! 이전 저장과는 호환되지 않아.");
+</script>
+</body>
+</html>
