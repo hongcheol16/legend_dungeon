@@ -191,7 +191,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;margin:16px}
    <div class="panel"><h2>🔄 버전</h2><div class="item"><div class="grow">지금 버전 <b id="nowVersion"></b><small id="updateInfo" role="status">새 버전이 있으면 저장하고 바로 바꾼다.</small></div><button id="updateBtn" onclick="checkUpdate()">새 버전 확인</button></div></div>
   </aside>
  </main>
- <footer id="footer">전설의 던전 v1.25 · 브라우저에서 자동 저장됩니다 (같은 기기/브라우저)</footer>
+ <footer id="footer">전설의 던전 v1.26 · 브라우저에서 자동 저장됩니다 (같은 기기/브라우저)</footer>
 </div>
 <div class="ending" id="ending" role="dialog" aria-modal="true" aria-label="엔딩" hidden><div class="endbox" id="endingBox"></div></div>
 <script>
@@ -376,6 +376,8 @@ const TIMING={
 // 회피 모션: 닿기 before ms 전에 움직인다. near는 몸으로 하는 공격, far는 마법과 브레스를 피하는 자세 [x, y, 기울기]
 const EVADE={perfect:{before:240,near:["-46px","-12px","-8deg"],far:["-14px","-58px","-6deg"]},good:{before:120,near:["-26px","4px","-20deg"],far:["-22px","6px","-26deg"]}};
 const PERFECT_GAUGE=20;
+const GRAZE_MIN=.5; // 초록 칸 바로 옆을 눌렀을 때의 피해 비율. 막대 끝으로 갈수록 1까지 커진다
+const MISS_TEXT=["💨 아깝다! 살짝 빗나갔다.","💨 빗나갔다!","💥 크게 빗나갔다!"];
 const NORMAL_CRIT_DAMAGE=1.5;
 const DOMAIN={rate:.3,turns:2,boss:1.2,hero:.8}; // 공허의 영역: 펼칠 확률, 지속 턴, 보스가 주는 피해 배율, 용사가 주는 피해 배율
 // 보스 특수 행동. moves는 이어서 쓰는 공격. 공격의 7번째 값이 true이면 피할 수 없다.
@@ -1029,8 +1031,10 @@ function timingOf(e){return TIMING[e.name]}
 // 화면에 보이는 선택 막대의 위치. 0=왼쪽 끝, 0.5=가운데, 1=오른쪽 끝
 function needlePos(){return barPos()}
 function barPos(){let a=$("timing").getBoundingClientRect(),b=$("timingBar").getBoundingClientRect();return s.enemy&&s.enemy.flip?(a.right-b.left-2)/a.width:(b.right-2-a.left)/a.width}
+// 빗나간 정도(0=초록 칸 바로 옆, 1=막대 끝)를 셋으로 나눈다.
+function missLevel(m){return Math.min(2,Math.floor(m*3))}
 // 판정한 자리에 막대를 바로 멈춰, 보이는 위치와 판정이 어긋나지 않게 한다.
-function judge(){let [,ok,best]=timingOf(s.enemy),pos=needlePos(),d=Math.abs(pos-.5)*200,n=$("timingBar"),w=$("timing").clientWidth;n.style.animation="none";n.style.transform=`translateX(${pos*w+2-w}px)`;return d<=best?"perfect":d<=ok?"good":"graze"}
+function judge(){let [,ok,best]=timingOf(s.enemy),pos=needlePos(),d=Math.abs(pos-.5)*200,n=$("timingBar"),w=$("timing").clientWidth;s.enemy.miss=Math.max(0,Math.min(1,(d-ok)/(100-ok)));n.style.animation="none";n.style.transform=`translateX(${pos*w+2-w}px)`;return d<=best?"perfect":d<=ok?"good":"graze"}
 // 예약된 공격과 화면에 남은 전투 효과를 모두 치운다.
 function stopPattern(){armId++;clearTimeout(patternTimer);clearTimeout(motionTimer);clearTimeout(evadeTimer);$("timing").classList.remove("on");clearFx()}
 // 화면이 보일 때만 공격을 예약한다. 숨겨진 동안은 멈췄다가 돌아오면 예고 시간을 처음부터 다시 준다.
@@ -1084,9 +1088,9 @@ function resolvePattern(seq){
  }else if(g==="perfect"){s.gauge+=PERFECT_GAUGE;floatText("hero","완벽 회피!","best");log(`🌟 완벽 회피! 행동 게이지 +${PERFECT_GAUGE}`)}
  else if(g==="good"){floatText("hero","회피!","miss");log("💨 회피 성공!")}
  else{
-  let graze=g==="graze",dmg=Math.round(reduce(eatk()*p[3]*(graze?.5:1),def())*(e.domain?DOMAIN.boss:1));s.hp-=dmg;burst("hero",p[5]);
-  floatText("hero",(graze?"스침 -":"-")+dmg,graze?"hurt miss":"hurt");animate("hero","hit");
-  log(`${p[1]} ${p[0]}! ${graze?"스쳐서 ":"용사가 "}${dmg} 피해를 입었다.`);if(e.inflict&&!graze&&s.hp>0)inflict(e.inflict);
+  let graze=g==="graze",near=graze&&missLevel(e.miss)===0,rate=graze?GRAZE_MIN+(1-GRAZE_MIN)*e.miss:1,dmg=Math.round(Math.max(1,Math.floor(reduce(eatk()*p[3],def())*rate))*(e.domain?DOMAIN.boss:1));s.hp-=dmg;burst("hero",p[5]);
+  floatText("hero",(near?"스침 -":"-")+dmg,near?"hurt miss":"hurt");animate("hero","hit");
+  log(`${p[1]} ${p[0]}! ${near?"스쳐서 ":"용사가 "}${dmg} 피해를 입었다.`);if(e.inflict&&s.hp>0){if(!graze||Math.random()<e.miss)inflict(e.inflict);else log(`${AILMENTS[e.inflict].icon} ${AILMENTS[e.inflict].name}은(는) 아슬아슬하게 피했다!`)}
  }
  if(s.hp<=0){die();return}
  if(e.extra>0){e.extra--;render();let t=token;setTimeout(()=>{if(t===token)monsterTurn(false)},350);return}
@@ -1117,7 +1121,7 @@ function zoneWin(){
   else{s.potions.heal=(s.potions.heal||0)+1;log("🎁 선물에서 회복 물약이 나왔다!")}
  }
 }
-function dodge(){if(!s.enemy||!s.enemy.telegraph||unavoidable(s.enemy)||s.enemy.dodged||s.dead||s.ail.stun)return;let e=s.enemy;e.grade=judge();e.dodged=true;armEvade();setWarn(e.grade==="graze"?"💨 빗나갔다! 피해를 절반만 막는다.":e.grade==="perfect"?"🌟 완벽한 타이밍!":"💨 피할 준비!");render()}
+function dodge(){if(!s.enemy||!s.enemy.telegraph||unavoidable(s.enemy)||s.enemy.dodged||s.dead||s.ail.stun)return;let e=s.enemy;e.grade=judge();e.dodged=true;armEvade();setWarn(e.grade==="graze"?MISS_TEXT[missLevel(e.miss)]:e.grade==="perfect"?"🌟 완벽한 타이밍!":"💨 피할 준비!");render()}
 // 패링: 회피 대신 쓴다. 금색 칸이 아니면 실패하고 공격을 그대로 맞는다.
 function parry(){
  if(!canParry())return;
